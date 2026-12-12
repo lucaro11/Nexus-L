@@ -1,11 +1,10 @@
-// Pega aquí los datos de tu app web de Firebase:
-// Firebase Console → Configuración del proyecto (engranaje) → Tus apps → Configuración del SDK.
-// Estos valores NO son secretos: la seguridad de tus datos la dan las reglas de Firestore.
 export const firebaseConfig = {
-  apiKey: "PEGA_AQUI_TU_API_KEY",
-  authDomain: "PEGA_AQUI.firebaseapp.com",
-  projectId: "PEGA_AQUI",
-  storageBucket: "",
-  messagingSenderId: "PEGA_AQUI",
-  appId: "PEGA_AQUI"
+  apiKey: "AIzaSyBby8qJqXIpvmA2hpCzoOyPP6grEbJ_ufE",
+  authDomain: "nexus-l-34dca.firebaseapp.com",
+  projectId: "nexus-l-34dca",
+  storageBucket: "nexus-l-34dca.firebasestorage.app",
+  messagingSenderId: "742702816147",
+  appId: "1:742702816147:web:78a11551dceec384f7a666"
 };
+
+
