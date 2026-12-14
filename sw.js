@@ -1,4 +1,4 @@
-const V = "nexus-l-v2", NUCLEO = ["./", "index.html", "datos/base.json", "manifest.webmanifest", "firebase-config.js", "icon-192.png", "icon-512.png"];
+const V = "nexus-l-v3", NUCLEO = ["./", "index.html", "datos/base.json", "manifest.webmanifest", "firebase-config.js", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(NUCLEO)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => clients.claim())));
 self.addEventListener("fetch", e => {

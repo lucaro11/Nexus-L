@@ -173,11 +173,17 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--blanco); ou
 .acceso-msg.ok { color: #7be0a0; }
 .acc-links { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin-top: 8px; }
 .enlace { background: none; border: 0; color: var(--blanco); text-decoration: underline; font-size: 14px; cursor: pointer; padding: 8px; }
+.celda { position: relative; }
+.fav-btn { position: absolute; top: 8px; right: 8px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(0,0,0,.55); color: #fff; font-size: 17px; line-height: 1; cursor: pointer; padding: 0; }
+.fav-btn.on { background: var(--oro); color: #111; border-color: var(--oro); }
+.avatar img, .exp-av img, .logo-eq img { font-size: 0; color: transparent; }
+img.rota { visibility: hidden; }
+.diag { white-space: pre-wrap; word-break: break-all; font-size: 12px; background: var(--negro); border: 1px solid var(--borde); padding: 8px; margin-top: 8px; }
 </style>
 </head>
 <body>
 
-<header class="cabecera"><h1 class="titulo-app">Nexus-L</h1><button id="btn-editar" class="btn-editar" hidden>✏️ Editar</button>
+<header class="cabecera"><h1 class="titulo-app">Nexus-L</h1><button id="btn-editar" class="btn-editar" hidden>✏️ Editar catálogo</button>
   <div class="cab-acc"><button id="estado-sync" class="chip-sync pend" hidden aria-live="polite">⏳ Sincronizando…</button><button id="btn-cuenta" class="chip-sync" hidden>👤 Cuenta</button></div></header>
 <nav class="menu" id="menu" aria-label="Secciones">
   <button data-s="favoritos" class="activa">⭐ Mis favoritos</button>
@@ -194,7 +200,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--blanco); ou
   <button class="pildora-equipo" style="--c:#ffd21f;--t:#111" data-eq="xmen">X-Men</button>
   <button class="pildora-equipo" style="--c:#2fd16b;--t:#06140b" data-eq="champions">Champions ⚠️</button>
 </div>
-<div class="logo-eq" id="logo-eq" hidden><img id="logo-img" alt="Logo del equipo"></div>
+<div class="logo-eq" id="logo-eq" hidden><img id="logo-img" alt="Logo del equipo" onerror="imgFallo(this)"></div>
 <p class="sede" id="sede" hidden></p>
 <div id="tit-eq" hidden></div>
 
@@ -268,6 +274,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--blanco); ou
     </div>
   </div>
 </div>
+<script type="application/json" id="base-embebida">{"version":1,"catalogo":{"equipos":[{"color":["#3d6bff","#12245e","#ffffff"],"id":"avengers","nombre":"Avengers","nota":"","sede":"Destruida","logoImg":"img/l/avengers.webp","tit":["The Avengers","Avengers: Age of Ultron","Avengers: Infinity War","Avengers: Endgame","~Avengers: Doomsday"]},{"color":["#9d5cff","#3a1d73","#ffffff"],"id":"guardians","nombre":"Guardians","nota":"","sede":"Knowhere","logoImg":"img/l/guardians.webp","tit":["Guardians of the Galaxy","Guardians of the Galaxy Vol. 2","Guardians of the Galaxy Vol. 3","The Guardians of the Galaxy Holiday Special"]},{"color":["#19b6ff","#054a73","#06141c"],"id":"fantastic","nombre":"Fantastic 4","nota":"","sede":"Edificio Baxter","logoImg":"img/l/fantastic.webp","tit":["The Fantastic Four: First Steps"]},{"color":["#ffd21f","#6b5600","#111111"],"id":"xmen","nombre":"X-Men","nota":"","sede":"Mansión X","tit":["X-Men","X2","X-Men: The Last Stand","X-Men: First Class","X-Men: Days of Future Past","X-Men: Apocalypse","Dark Phoenix"]},{"color":["#ff8a1f","#6b3200","#111111"],"id":"thunderbolts","nombre":"New Avengers","nota":"","sede":"The Watchtower","logoImg":"img/l/new-avengers.webp","tit":["Thunderbolts*"]},{"color":["#2fd16b","#0d4a24","#06140b"],"id":"champions","nombre":"Champions ⚠️","nota":"⚠️ Elenco sin confirmar: Marvel no ha anunciado oficialmente el equipo. Se actualiza cuando salgan novedades.","sede":"","tit":[]},{"color":["#e84fb5","#5e1a47","#140410"],"id":"independientes","nombre":"Sin equipo","nota":"Héroes que no están en un equipo de superhéroes. Algunos pertenecen a una organización y otros a ninguna; cada expediente muestra su afiliación y su base.","pestana":false,"sede":"","tit":[]}],"heroes":[{"afil":"The Avengers","desc":"Tony Stark, genio y empresario, hijo de Howard y Maria Stark. Construyó su armadura para escapar del cautiverio y fundó los Avengers. Fue Director interino de S.H.I.E.L.D. y creó a Ultrón junto a Bruce Banner. Esposo de Pepper Potts, padre de Morgan y mentor de Peter Parker. Su legado tecnológico sigue influyendo en la seguridad global. Se sacrificó en Endgame para derrotar a Thanos.","emoji":"🦾","eq":"avengers","estatus":"🪦","id":"Iron-Man","nombre":"Iron Man","real":"Anthony Edward “Tony” Stark","tipo":"Humano (Tecnología)","img":"img/h/Iron-Man.jpg","tit":["Iron Man","Iron Man 2","Iron Man 3"]},{"afil":"The Avengers","desc":"Steve Rogers, soldado de la Segunda Guerra Mundial convertido en súper soldado mediante el Suero del Súper Soldado. Mejor amigo de Bucky Barnes y gran amor de Peggy Carter. Líder de los Avengers y figura central en la lucha contra Thanos. Tras los eventos de Endgame, viajó al pasado para vivir la vida que le correspondía y entregó el escudo a Sam Wilson.","emoji":"🛡️","eq":"avengers","estatus":"🏡","id":"Captain-America","nombre":"Captain America","real":"Steven Grant “Steve” Rogers","tipo":"Humano (Suero)","img":"img/h/Captain-America.jpg","tit":["Captain America: The First Avenger","Captain America: The Winter Soldier","Captain America: Civil War"]},{"afil":"The Avengers","desc":"Thor Odinson, Dios del Trueno y antiguo rey de Asgard. Hijo de Odín y Frigga, hermano adoptivo de Loki y medio hermano de Hela. Perdió su reino y su martillo Mjolnir, pero forjó el Stormbreaker. Miembro fundador de los Avengers. Tras los eventos de Endgame, abandonó la Tierra y se unió a los Guardians of the Galaxy para viajar por el cosmos.","emoji":"⚡","eq":"avengers","estatus":"🌌","id":"Thor","nombre":"Thor","real":"Thor Odinson","tipo":"Deidad / Asgardiano","img":"img/h/Thor.jpg","tit":["Thor","Thor: The Dark World","Thor: Ragnarok","Thor: Love and Thunder"]},{"afil":"The Avengers","desc":"Bruce Banner, brillante científico expuesto a rayos gamma que lo transformaron en Hulk. Primo de Jennifer Walters (She-Hulk) y estrecho amigo de Tony Stark y Natasha Romanoff. Miembro fundador de los Avengers. En Endgame fusionó su inteligencia con la fuerza de Hulk y chasqueó los dedos para revertir el Blip. En Brand New Day regresó temporalmente a su forma salvaje tras un incidente de control mental y actualmente se encuentra bajo observación médica.","emoji":"🤢","eq":"avengers","estatus":"🔴","id":"Hulk","nombre":"Hulk","real":"Robert Bruce Banner","tipo":"Humano (Gamma)","img":"img/h/Hulk.jpg","tit":["The Incredible Hulk"]},{"afil":"The Avengers","desc":"Natasha Romanoff, espía de élite entrenada en la Habitación Roja. Hermana de crianza de Yelena Belova; Alexei Shostakov y Melina Vostokoff formaron su falsa familia. Mejor amiga y compañera de Clint Barton. Miembro fundadora de los Avengers. Se sacrificó en Vormir para obtener la Gema del Alma y ayudar a derrotar a Thanos.","emoji":"🕷️","eq":"avengers","estatus":"🪦","id":"Black-Widow","nombre":"Black Widow","real":"Natalia Alianovna “Natasha” Romanoff","tipo":"Humano (Espía)","img":"img/h/Black-Widow.jpg","tit":["Black Widow"]},{"afil":"The Avengers","desc":"Clint Barton, arquero de élite y antiguo agente de S.H.I.E.L.D. Casado con Laura Barton y padre de Lila, Cooper y Nathaniel. Mejor amigo de Natasha Romanoff y mentor de Kate Bishop. Tras perder a su familia en el Blip adoptó la identidad de Ronin. Actualmente prefiere el retiro y la vida familiar.","emoji":"🏹","eq":"avengers","estatus":"🏡","id":"Hawkeye","nombre":"Hawkeye","real":"Clinton Francis “Clint” Barton","tipo":"Humano (Puntería)","img":"img/h/Hawkeye.jpg","tit":["Hawkeye"]},{"afil":"The Avengers","desc":"James “Rhodey” Rhodes, coronel de la Fuerza Aérea y mejor amigo de Tony Stark. Pilota la armadura War Machine y es miembro de los Avengers. Quedó paralizado de las piernas durante la Guerra Civil de los Avengers y se recuperó con prótesis diseñadas por Tony. Tras ser reemplazado por un Skrull durante años, fue rescatado y actualmente se encuentra en proceso de recuperación.","emoji":"🚀","eq":"avengers","estatus":"🔴","id":"War-Machine","nombre":"War Machine","real":"James Rupert “Rhodey” Rhodes","tipo":"Humano (Tecnología)","img":"img/h/War-Machine.jpg","tit":[]},{"afil":"The Avengers","desc":"Wanda Maximoff, hermana gemela de Pietro. Sus poderes nacieron de la Gema de la Mente y evolucionaron hasta convertirla en la Bruja Escarlata, una de las hechiceras más poderosas conocidas. Fue pareja de Vision y madre de Billy y Tommy, creados con su magia en Westview. Miembro de los Avengers. Tras los eventos de Multiverse of Madness y el uso del Darkhold, se la dio por muerta al destruir el Monte Wundagore. En VisionQuest se confirma que sobrevivió, siendo despertada por Doctor Doom.","emoji":"🔮","eq":"avengers","estatus":"🛡️","id":"Scarlet-Witch","nombre":"Scarlet Witch","real":"Wanda Django Maximoff","tipo":"Bruja (Místico)","tit":["WandaVision"],"img":"img/h/Scarlet-Witch.jpg"},{"afil":"The Avengers","desc":"Sintezoide creado a partir de Ultrón, J.A.R.V.I.S. y la Gema de la Mente. Pareja de Wanda Maximoff y padre de Billy y Tommy. Fue asesinado por Thanos en Infinity War. Una versión blanca apareció al final de WandaVision. En VisionQuest recuperó su humanidad, derrotó a Ultrón y a Virgil Horton, y fue revivido por sus hijos. Actualmente reunido con Billy y Tommy.","emoji":"🤖","eq":"avengers","estatus":"🛡️","id":"Vision","nombre":"Vision","real":"Visión","tipo":"Sintezoide (IA)","img":"img/h/Vision.jpg","tit":["WandaVision","VisionQuest"]},{"afil":"The Avengers","desc":"Sam Wilson, exmilitar y antiguo Falcon. Mejor amigo de Steve Rogers, quien le legó el escudo, y aliado cercano de Bucky Barnes. Tras los eventos de The Falcon and the Winter Soldier, asumió el manto de Captain America. Actualmente lidera a los Avengers.","emoji":"🦅","eq":"avengers","estatus":"🛡️","id":"Falcon-Captain-America","nombre":"Falcon / Captain America","real":"Samuel Thomas “Sam” Wilson","tipo":"Humano (Vibranium)","img":"img/h/Falcon-Captain-America.jpg","tit":["The Falcon and the Winter Soldier","Captain America: Brave New World"]},{"afil":"The Avengers","desc":"Peter Parker, joven de Queens criado por su tía May y su tío Ben. Fue mentorado por Tony Stark y es un activo de alto valor con habilidades arácnidas sobrehumanas. Protege Nueva York como Spider-Man, combinando ingenio, agilidad y un estricto código moral. Mantiene vínculos cercanos con Ned Leeds y Michelle Jones-Watson. Tras los eventos de No Way Home, el mundo olvidó su identidad. En los últimos años se dedicó de forma exclusiva a su labor heroica, lo que provocó una evolución secundaria de sus poderes. Actualmente se encuentra en paradero desconocido.","emoji":"🕸️","eq":"avengers","estatus":"🛡️","id":"Spiderman","nombre":"Spiderman","real":"Peter Benjamin Parker","tipo":"Humano (Mutado)","img":"img/h/Spiderman.jpg","tit":["Spider-Man: Homecoming","Spider-Man: Far From Home","Spider-Man: No Way Home","Spider-Man: Brand New Day"]},{"afil":"The Avengers","desc":"T’Challa, rey de Wakanda, hijo del rey T’Chaka y de Ramonda, hermano de Shuri y primo de Killmonger. Murió a causa de una enfermedad y su hermana Shuri asumió el manto de Black Panther.","emoji":"🐾","eq":"avengers","estatus":"🪦","id":"Black-Panther","nombre":"Black Panther","real":"T’Challa Udaku","tipo":"Humano (Místico)","tit":["Black Panther"],"img":"img/h/Black-Panther.jpg"},{"afil":"The Avengers","desc":"Carol Danvers, piloto de la Fuerza Aérea potenciada con poderes cósmicos. Mejor amiga de Maria Rambeau y “tía Carol” de Monica Rambeau. Inspiró a Kamala Khan. Participó en la derrota de Thanos y actualmente protege galaxias por el cosmos.","emoji":"💫","eq":"avengers","estatus":"🌌","id":"Captain-Marvel","nombre":"Captain Marvel","real":"Carol Susan Jane Danvers","tipo":"Humano (Cósmico)","img":"img/h/Captain-Marvel.jpg","tit":["Captain Marvel","The Marvels"]},{"afil":"The Avengers","desc":"Scott Lang, antiguo ladrón convertido en héroe gracias a las partículas Pym. Pareja de Hope van Dyne y padre de Cassie Lang. Fue mentorado por Hank Pym. Quedó atrapado en el Reino Cuántico y ayudó a planear el viaje en el tiempo de Endgame. Actualmente activo como Ant-Man.","emoji":"🐜","eq":"avengers","estatus":"🛡️","id":"Ant-Man","nombre":"Ant-Man","real":"Scott Edward Harris Lang","tipo":"Humano (Partículas)","img":"img/h/Ant-Man.jpg","tit":["Ant-Man","Ant-Man and the Wasp","Ant-Man and the Wasp: Quantumania"]},{"afil":"The Avengers","desc":"Hope van Dyne, hija de Hank y Janet van Dyne. Pareja de Scott Lang. Heredó el traje de su madre y opera como The Wasp. Desapareció durante el Blip y regresó en Endgame para combatir a Thanos. Actualmente activa junto a Scott.","emoji":"🐝","eq":"avengers","estatus":"🛡️","id":"The-Wasp","nombre":"The Wasp","real":"Hope van Dyne","tipo":"Humano (Partículas)","img":"img/h/The-Wasp.jpg","tit":["Ant-Man and the Wasp","Ant-Man and the Wasp: Quantumania"]},{"afil":"The Avengers","conf":false,"desc":"Xu Shang-Chi, hijo de Wenwu (líder de los Diez Anillos) y de Ying Li. Hermano de Xialing y mejor amigo de Katy. Derrotó a su padre, heredó los Diez Anillos y se convirtió en su nuevo portador.","emoji":"🌀","eq":"avengers","estatus":"🛡️","id":"Shang-Chi","nombre":"Shang-Chi","real":"Xu Shang-Chi","tipo":"Humano (Místico)","img":"img/h/Shang-Chi.jpg","tit":["Shang-Chi and the Legend of the Ten Rings"]},{"afil":"Guardians Of The Galaxy","desc":"Peter Quill, hijo de Meredith Quill y del Celestial Ego. Criado por Yondu. Su gran amor fue Gamora. Lideró a los Guardianes de la Galaxia hasta que cedió el mando a Rocket y regresó a la Tierra. Actualmente retirado de la vida de aventurero espacial.","emoji":"🎧","eq":"guardians","estatus":"🏡","id":"Star-Lord","nombre":"Star-Lord","real":"Peter Jason Quill","tipo":"Híbrido","tit":[],"img":"img/h/Star-Lord.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Hija adoptiva de Thanos y hermana de Nebula. La versión original fue sacrificada por Thanos para obtener la Gema del Alma. La versión del pasado (que no conoce a Peter) se unió a los Ravagers tras los eventos de Endgame. Actualmente retirada de los Guardianes.","emoji":"⚔️","eq":"guardians","estatus":"🏡","id":"Gamora","nombre":"Gamora","real":"Gamora Zen Whoberi Ben Titan","tipo":"Alienígena","tit":[],"img":"img/h/Gamora.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Guerrero cuya esposa Hovat e hija Camaria fueron asesinadas por Ronan. Gran amigo de Mantis. Tras los eventos de la tercera película, se quedó en Knowhere cuidando de los niños rescatados y se retiró de la vida de aventurero.","emoji":"💪","eq":"guardians","estatus":"🏡","id":"Drax","nombre":"Drax","real":"Drax","tipo":"Alienígena","tit":[],"img":"img/h/Drax.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Mapache modificado genéticamente por el Alto Evolucionario. Mejor amigo de Groot. Su pasado con Lylla y los demás animales del laboratorio fue clave en su historia. Actualmente es el capitán de los Guardianes de la Galaxia.","emoji":"🦝","eq":"guardians","estatus":"🛡️","id":"Rocket-Raccoon","nombre":"Rocket Raccoon","real":"Rocket","tipo":"Mapache mejorado","tit":[],"img":"img/h/Rocket-Raccoon.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Flora Colossus que solo dice «Yo soy Groot». Mejor amigo de Rocket. El Groot original se sacrificó en la primera película y el actual nació de una ramita. Continúa como miembro activo de los Guardianes.","emoji":"🌱","eq":"guardians","estatus":"🛡️","id":"Groot","nombre":"Groot","real":"Groot","tipo":"Flora colosal","tit":["I Am Groot S1","I Am Groot S2"],"img":"img/h/Groot.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Empática criada por Ego, por lo que es media hermana de Peter Quill. Muy cercana a Drax. Tras la tercera película se retiró de los Guardianes para buscar su propio camino.","emoji":"🦗","eq":"guardians","estatus":"🏡","id":"Mantis","nombre":"Mantis","real":"Mantis","tipo":"Alienígena (Empática)","tit":[],"img":"img/h/Mantis.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Hija adoptiva de Thanos y hermana de Gamora. Se rebeló contra él, peleó junto a los Avengers y luego se unió a los Guardians. Se retiró del equipo tras la tercera película.","emoji":"🔷","eq":"guardians","estatus":"🏡","id":"Nebula","nombre":"Nebula","real":"Nebula","tipo":"Alienígena (Cyborg)","tit":[],"img":"img/h/Nebula.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Antiguo Ravager y segundo al mando de Yondu, de quien heredó la flecha Yaka. Actualmente es un miembro leal de los Guardianes y buen amigo de Rocket.","emoji":"🏹","eq":"guardians","estatus":"🛡️","id":"Kraglin","nombre":"Kraglin","real":"Kraglin Obfonteri","tipo":"Alienígena (Ravager)","tit":[],"img":"img/h/Kraglin.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Perro cosmonauta soviético con telepatía y jefe de seguridad de Knowhere. Aliado de los Guardians; aparece en el especial navideño y en la tercera película.","emoji":"🐕","eq":"guardians","estatus":"🛡️","id":"Cosmo","nombre":"Cosmo","real":"Cosmo the Spacedog","tipo":"Perro espacial (Telépata)","tit":[],"img":"img/h/Cosmo.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Ser artificial de poder cósmico creado por Ayesha, líder de los Soberanos, con el propósito de destruir a los Guardians. Debutó en la tercera película y terminó uniéndose al equipo.","emoji":"🌟","eq":"guardians","estatus":"🛡️","id":"Adam-Warlock","nombre":"Adam Warlock","real":"Adam Warlock","tipo":"Ser artificial (Cósmico)","tit":[],"img":"img/h/Adam-Warlock.jpg"},{"afil":"Guardians Of The Galaxy","desc":"Phyla-Vell, guerrera que se unió a la nueva formación de los Guardianes al final de la tercera película.","emoji":"🗡️","eq":"guardians","estatus":"🛡️","id":"Phyla","nombre":"Phyla","real":"Phyla-Vell","tipo":"Alienígena (Guerrera)","tit":[],"img":"img/h/Phyla.jpg"},{"afil":"The New Avengers","desc":"Bucky Barnes, mejor amigo de Steve Rogers. Hydra lo convirtió en asesino y logró liberarse de ese control. Aliado de Sam Wilson. Actualmente es congresista y forma parte de los New Avengers.","emoji":"🦾","eq":"thunderbolts","estatus":"🛡️","id":"Winter-Soldier","nombre":"Winter Soldier","real":"James Buchanan “Bucky” Barnes","tipo":"Humano (Suero)","tit":["The Falcon and the Winter Soldier"],"img":"img/h/Winter-Soldier.jpg"},{"afil":"The New Avengers","desc":"Hermana de crianza de Natasha Romanoff. Creció en la Habitación Roja junto a Alexei y Melina, quienes fueron su falsa familia. Trabaja para Valentina Allegra de Fontaine y forma parte de los New Avengers.","emoji":"🕷️","eq":"thunderbolts","estatus":"🛡️","id":"Yelena-Belova","nombre":"Yelena Belova","real":"Yelena Belova","tipo":"Humano (Espía)","tit":[],"img":"img/h/Yelena-Belova.jpg"},{"afil":"The New Avengers","desc":"John Walker, soldado elegido por el gobierno para reemplazar a Steve Rogers como Captain America. Rival de Sam Wilson y Bucky Barnes. Actualmente trabaja con Valentina en los New Avengers.","emoji":"🛡️","eq":"thunderbolts","estatus":"🛡️","id":"U-S-Agent","nombre":"U.S. Agent","real":"John Walker","tipo":"Humano (Suero)","tit":[],"img":"img/h/U-S-Agent.jpg"},{"afil":"The New Avengers","desc":"Alexei Shostakov, el súper soldado soviético. Fue el padre encubierto de Natasha y Yelena, y está casado con Melina Vostokoff. Actualmente forma parte de los New Avengers.","emoji":"🐻","eq":"thunderbolts","estatus":"🛡️","id":"Red-Guardian","nombre":"Red Guardian","real":"Alexei Andreovitch Shostakov","tipo":"Humano (Suero)","tit":[],"img":"img/h/Red-Guardian.jpg"},{"afil":"The New Avengers","desc":"Ava Starr, hija de Elihas Starr. Un accidente cuántico la volvió intangible. Bill Foster fue su mentor. Actualmente trabaja con los New Avengers.","emoji":"👻","eq":"thunderbolts","estatus":"🛡️","id":"Ghost","nombre":"Ghost","real":"Ava Starr","tipo":"Humano (Cuántico)","tit":[],"img":"img/h/Ghost.jpg"},{"afil":"The New Avengers","desc":"Antonia Dreykov, hija de Dreykov, jefe de la Habitación Roja. Puede copiar el estilo de pelea de cualquiera tras verlo una sola vez. Murió durante los eventos de Thunderbolts*.","emoji":"🎭","eq":"thunderbolts","estatus":"🪦","id":"Taskmaster","nombre":"Taskmaster","real":"Antonia Dreykov","tipo":"Humano (Mimetismo)","tit":[],"img":"img/h/Taskmaster.jpg"},{"afil":"The Fantastic Four","desc":"Reed Richards, genio científico cuyo cuerpo se estira tras un viaje espacial. Esposo de Sue Storm, padre de Franklin y mejor amigo de Ben Grimm. Lidera a los Fantastic Four desde el Edificio Baxter.","emoji":"🧠","eq":"fantastic","estatus":"🛡️","id":"Mister-Fantastic","nombre":"Mister Fantastic","real":"Reed Nathaniel Richards","tipo":"Humano (Cósmico)","tit":[],"img":"img/h/Mister-Fantastic.jpg"},{"afil":"The Fantastic Four","desc":"Sue Storm, esposa de Reed Richards y hermana de Johnny. Puede volverse invisible y generar campos de fuerza. Madre de Franklin y figura central del equipo.","emoji":"🫥","eq":"fantastic","estatus":"🛡️","id":"Invisible-Woman","nombre":"Invisible Woman","real":"Susan “Sue” Storm","tipo":"Humano (Cósmico)","tit":[],"img":"img/h/Invisible-Woman.jpg"},{"afil":"The Fantastic Four","desc":"Johnny Storm, hermano de Sue y cuñado de Reed Richards. Puede rodearse de llamas y volar. El más impulsivo del equipo.","emoji":"🔥","eq":"fantastic","estatus":"🛡️","id":"Human-Torch","nombre":"Human Torch","real":"Jonathan Lowell Spencer “Johnny” Storm","tipo":"Humano (Cósmico)","tit":[],"img":"img/h/Human-Torch.jpg"},{"afil":"The Fantastic Four","desc":"Ben Grimm, piloto y mejor amigo de Reed Richards desde la universidad. Su cuerpo se transformó en roca tras el viaje espacial. Es el corazón del equipo.","emoji":"🪨","eq":"fantastic","estatus":"🛡️","id":"The-Thing","nombre":"The Thing","real":"Benjamin Jacob “Ben” Grimm","tipo":"Humano (Cósmico)","tit":[],"img":"img/h/The-Thing.jpg"},{"desc":"Charles Xavier, telépata y fundador de la escuela para jóvenes mutantes. Amigo y rival de Magneto (Erik Lehnsherr) y hermano adoptivo de Mystique. Mentor de Cyclops, Jean Grey y Storm.","emoji":"🧠","eq":"xmen","estatus":"🪦","id":"Professor-X","nombre":"Professor X","real":"Charles Xavier","tipo":"Mutante (Telépata)","tit":["X-Men","X2","X-Men: The Last Stand","X-Men: First Class","X-Men: Days of Future Past","X-Men: Apocalypse","Logan"]},{"desc":"Hank McCoy, científico brillante con fuerza y agilidad animal. Uno de los primeros alumnos de Xavier y amigo de Raven (Mystique). Más adelante fue secretario de Asuntos Mutantes.","emoji":"🐾","eq":"xmen","estatus":"🛡️","id":"Beast","nombre":"Beast","real":"Henry “Hank” Philip McCoy","tipo":"Mutante (Genio)","tit":["X-Men: The Last Stand","X-Men: First Class","X-Men: Days of Future Past","X-Men: Apocalypse","Dark Phoenix"]},{"desc":"Raven Darkhölme, cambiaformas criada junto a Charles Xavier como su hermana adoptiva. Aliada de Magneto durante años. Murió durante los eventos de Dark Phoenix.","emoji":"🎭","eq":"xmen","estatus":"🪦","id":"Mystique","nombre":"Mystique","real":"Raven Darkhölme","tipo":"Mutante (Cambiaformas)","tit":["X-Men","X2","X-Men: The Last Stand","X-Men: First Class","X-Men: Days of Future Past","X-Men: Apocalypse","Dark Phoenix"]},{"desc":"Alex Summers, hermano menor de Scott Summers (Cyclops). Emite ondas de energía de plasma. Fue parte de la generación de X-Men de los años 60 y murió en la saga.","emoji":"💥","eq":"xmen","estatus":"🪦","id":"Havok","nombre":"Havok","real":"Alex Summers","tipo":"Mutante (Energía)","tit":["X-Men: First Class","X-Men: Apocalypse"]},{"desc":"Sean Cassidy, mutante cuyo grito sónico le permite volar. Fue parte de la primera generación de X-Men reclutada por Xavier y murió en Primera Generación.","emoji":"📢","eq":"xmen","estatus":"🪦","id":"Banshee","nombre":"Banshee","real":"Sean Cassidy","tipo":"Mutante (Sónico)","tit":["X-Men: First Class"]},{"desc":"Scott Summers, líder de campo de los X-Men con rayos ópticos que solo controla con su visor. Hermano mayor de Havok y pareja de Jean Grey. Alumno de Xavier.","emoji":"👓","eq":"xmen","estatus":"🛡️","id":"Cyclops","nombre":"Cyclops","real":"Scott Summers","tipo":"Mutante (Óptico)","tit":["X-Men","X2","X-Men: The Last Stand","X-Men: Apocalypse","Dark Phoenix"]},{"desc":"Jean Grey, telépata y telequinética. Pareja de Scott Summers y alumna de Xavier. Está ligada a la Fuerza Fénix, un poder cósmico que se descontrola dentro de ella.","emoji":"🔥","eq":"xmen","estatus":"🛡️","id":"Phoenix","nombre":"Phoenix","real":"Jean Grey","tipo":"Mutante (Telépata)","tit":["X-Men","X2","X-Men: The Last Stand","X-Men: Apocalypse","Dark Phoenix"]},{"desc":"Ororo Munroe, controla el clima a voluntad. Una de las X-Men más veteranas y mentora de los alumnos más jóvenes. Alumna de Xavier.","emoji":"🌩️","eq":"xmen","estatus":"🛡️","id":"Storm","nombre":"Storm","real":"Ororo Munroe","tipo":"Mutante (Clima)","tit":["X-Men","X2","X-Men: The Last Stand","X-Men: Days of Future Past","X-Men: Apocalypse","Dark Phoenix"]},{"desc":"Kurt Wagner, mutante de piel azul, teletransportador y de fe profunda. Se une a los X-Men tras escapar de una jaula de combate en Berlín, en Apocalipsis.","emoji":"🌀","eq":"xmen","estatus":"🛡️","id":"Nightcrawler","nombre":"Nightcrawler","real":"Kurt Wagner","tipo":"Mutante (Teletransporte)","tit":["X2","X-Men: Apocalypse","Dark Phoenix"]},{"desc":"Peter Maximoff, mutante de supervelocidad e hijo de Magneto. Ayudó a rescatar a Magneto en Días del Futuro Pasado y salvó a los estudiantes de la mansión en Apocalipsis. Es distinto del Pietro hermano de Wanda en el UCM.","emoji":"⚡","eq":"xmen","estatus":"🛡️","id":"Quicksilver","nombre":"Quicksilver","real":"Peter Maximoff","tipo":"Mutante (Velocidad)","tit":["X-Men: Days of Future Past","X-Men: Apocalypse","Dark Phoenix"]},{"desc":"Logan, mutante con garras de adamantium y factor curativo. Cercano a Charles Xavier y enamorado de Jean Grey. Cuidó de Laura (X-23) en Logan y después regresó junto a Deadpool.","emoji":"🐺","eq":"xmen","estatus":"🪦","id":"Wolverine","nombre":"Wolverine","real":"James “Jimmy” Howlett / Logan","tipo":"Mutante (Regeneración)","tit":["X-Men","X2","X-Men: The Last Stand","X-Men Origins: Wolverine","The Wolverine","X-Men: Days of Future Past","Logan","Deadpool & Wolverine"]},{"desc":"Anna Marie, absorbe poderes y recuerdos al contacto. Pareja de Bobby Drake (Iceman) en las películas y una de las primeras alumnas junto a Wolverine.","emoji":"🧤","eq":"xmen","estatus":"🛡️","id":"Rogue","nombre":"Rogue","real":"Anna Marie","tipo":"Mutante (Absorción)","tit":["X-Men","X2","X-Men: The Last Stand"]},{"desc":"Bobby Drake, crea y controla el hielo. Uno de los X-Men originales de las primeras películas y pareja de Rogue.","emoji":"🧊","eq":"xmen","estatus":"🛡️","id":"Iceman","nombre":"Iceman","real":"Robert “Bobby” Drake","tipo":"Mutante (Hielo)","tit":["X-Men","X2","X-Men: The Last Stand"]},{"desc":"Kitty Pryde, atraviesa objetos al volverse intangible. En Días del Futuro Pasado envía la mente de Wolverine al pasado. Alumna de Xavier.","emoji":"👻","eq":"xmen","estatus":"🛡️","id":"Shadowcat","nombre":"Shadowcat","real":"Katherine “Kitty” Pryde","tipo":"Mutante (Intangible)","tit":["X2","X-Men: The Last Stand","X-Men: Days of Future Past"]},{"desc":"Piotr Rasputin, transforma su cuerpo en acero orgánico. Aliado de los X-Men; también acompaña a Deadpool como su conciencia moral.","emoji":"🔩","eq":"xmen","estatus":"🛡️","id":"Colossus","nombre":"Colossus","real":"Piotr “Peter” Rasputin","tipo":"Mutante (Acero)","tit":["X2","X-Men: The Last Stand","X-Men: Days of Future Past","Deadpool","Deadpool 2"]},{"afil":"Líder de la Iniciativa Champions","conf":false,"desc":"Kamala Khan, adolescente de Jersey City y gran fan de Captain Marvel. Su brazalete le otorga poderes cósmicos de luz. Se unió a Carol Danvers y a Monica Rambeau en The Marvels. Su familia es una parte central de su vida.","emoji":"🌟","eq":"champions","estatus":"🛡️","id":"Ms-Marvel","nombre":"Ms. Marvel","real":"Kamala Khan","tipo":"Humana (Mutante)","img":"img/h/Ms-Marvel.jpg","tit":["Ms. Marvel","The Marvels"]},{"afil":"Reclutada para Iniciativa Champions","conf":false,"desc":"Arquera prodigio de Nueva York, discípula de Clint Barton y heredera del manto de Hawkeye. Hija de Eleanor Bishop. Se conociero durante los eventos de la serie Hawkeye.","emoji":"🏹","eq":"champions","estatus":"🛡️","id":"Kate-Bishop","nombre":"Kate Bishop","real":"Katherine Elizabeth “Kate” Bishop","tipo":"Humana (Puntería)","img":"img/h/Kate-Bishop.jpg","tit":["Hawkeye"]},{"afil":"Candidata a Iniciativa Champions","conf":false,"desc":"Cassie Lang, hija de Scott Lang. Creció rodeada de la tecnología Pym y se convirtió en Stature en Ant-Man and the Wasp: Quantumania.","emoji":"🐜","eq":"champions","estatus":"🛡️","id":"Stature","nombre":"Stature","real":"Cassandra Eleanor \"Cassie\" Lang","tipo":"Humana (Partículas)","tit":[],"img":"img/h/Stature.jpg"},{"afil":"Candidato a Iniciativa Champions","conf":false,"desc":"Billy Maximoff, joven mago hijo de Wanda y Vision, y hermano gemelo de Tommy. Revelado en Agatha All Along, donde recupera sus poderes cómo Wiccan. Vive en Nueva Jersey en el cuerpo de William Kaplan. En VisionQuest se reencuentra con su hermano Tommy y ayuda a revivir a Vision.","emoji":"✨","eq":"champions","estatus":"🛡️","id":"Wiccan","nombre":"Wiccan","real":"William \"Billy\" Maximoff","tipo":"Mago (Místico)","tit":["Agatha All Along"],"img":"img/h/Wiccan.jpg"},{"conf":false,"desc":"Tommy Maximoff, hijo de Wanda y Vision y hermano gemelo de Billy. Creado en el Hex de Westview, heredó la velocidad de su tio Pietro. Tras el colapso del Hex su alma quedó a la deriva hasta que Billy la recuperó al final de Agatha All Along. En VisionQuest se reencuentra con su hermano y ayuda a revivir a Vision.","emoji":"💨","eq":"champions","estatus":"🛡️","id":"Speed","nombre":"Speed","real":"Thomas \"Tommy\" Maximoff","tipo":"Humano (Velocidad)","tit":[],"img":"img/h/tommy.jpg"},{"afil":"Candidata a Iniciativa Champions","conf":false,"desc":"Riri Williams, joven genio que construyó su propia armadura. Su traje se inspira en el de Tony Stark. Debutó en Black Panther: Wakanda Forever y protagonizó su propia serie.","emoji":"🦾","eq":"champions","estatus":"🛡️","id":"Ironheart","nombre":"Ironheart","real":"Riri Williams","tipo":"Humana (Tecnología)","tit":["Ironheart"],"img":"img/h/Ironheart.jpg"},{"afil":"Maestros de las Artes Místicas","conf":false,"desc":"América Chavez, joven que abre portales multiversales con estrellas. Aliada y protegida de Doctor Strange y Wong. Debutó en Doctor Strange in the Multiverse of Madness.","emoji":"⭐","eq":"champions","estatus":"🛡️","id":"America-Chavez","nombre":"America Chavez","real":"América Chavez","sede":"Kamar-Taj, Nepal","tipo":"Humana (Multiverso)","tit":[],"img":"img/h/America-Chavez.jpg"},{"afil":"Maestros de las Artes Místicas","desc":"Stephen Strange, antiguo neurocirujano de renombre convertido en Hechicero Supremo. Es uno de los principales Maestros de las Artes Místicas, encargados de proteger la realidad de amenazas mágicas y dimensionales. Discípulo de la Anciana y estrecho colaborador de Wong. Su gran amor fue Christine Palmer. Ha viajado extensamente por el multiverso junto a America Chavez.","emoji":"🪄","eq":"independientes","estatus":"🛡️","id":"Doctor-Strange","nombre":"Doctor Strange","real":"Stephen Vicent Strange","sede":"Sanctum Sanctorum, 177 Bleeker Street, New York City","tipo":"Humano (Místico)","img":"img/h/Doctor-Strange.jpg","tit":["Doctor Strange","Doctor Strange in the Multiverse of Madness"]},{"afil":"Guardián del Multiverso","desc":"Loki Laufeyson, dios del engaño y hermano adoptivo de Thor. El original murió en Infinity War. La variante de la serie Loki fue capturada por la TVA y terminó colaborando con ellos junto a Mobius. Al final de la segunda temporada sostiene el multiverso como el Dios de las Historias.","emoji":"🐍","eq":"independientes","estatus":"🛡️","id":"Loki","nombre":"Loki","real":"Loki Laufeyson","sede":"Trono del Árbol Temporal","tipo":"Dios / Jotun","tit":["Loki S1","Loki S2"],"img":"img/h/Loki.jpg"},{"afil":"Sin afiliación","desc":"Wade Wilson, mercenario bocón con factor curativo que rompe la cuarta pared. Su amor es Vanessa y sus amigos son Colossus, Dopinder y Weasel. En Deadpool y Wolverine la TVA lo recluta y se une a Wolverine para salvar su universo.","emoji":"⚔️","eq":"independientes","estatus":"🛡️","id":"Deadpool","nombre":"Deadpool","real":"Wade Winston Wilson","tipo":"Mutante (Regeneración)","img":"img/h/Deadpool.jpg","tit":["Deadpool","Deadpool 2","Deadpool & Wolverine"]},{"afil":"Wakanda","desc":"Shuri, princesa de Wakanda, hija del rey T'Chaka y de Ramonda, hermana de T'Challa y líder científica de Wakanda. Experta en tecnología de Vibranium e inteligencia artificial. Asumió el manto de Black Panther tras la muerte de su hermano por enfermedad para proteger a su nación y vengar a su madre.","emoji":"🐾","eq":"independientes","estatus":"🛡️","id":"hmvmvudnv","nombre":"Black Panther","real":"Shuri Udaku","sede":"Wakanda","tipo":"Humano (Místico)","img":"img/h/shuri.jpg","tit":["Black Panther: Wakanda Forever"]},{"afil":"The Avengers","conf":false,"desc":"Joaquín Torres, exteniente primero de la Fuerza Aérea de EE.UU. y antiguo colaborador de Sam Wilson. Fue seleccionado personalmente por Sam para heredar el manto de Falcon. Utiliza un traje de vuelo de Vibranium con alas completamente funcionales, continuando el legado de Sam Wilson.","emoji":"🦅","eq":"avengers","estatus":"🛡️","id":"hmvmw5tna","nombre":"Falcon","real":"Joaquín Torres","tipo":"Humano (Vibranium)","tit":[],"img":"img/h/joaquin.jpg"}],"top5":[]},"universos":{"616":{"nombre":"Tierra 616 (UCM)","items":[{"t":"S","n":"Eyes of Wakanda"},{"t":"P","n":"Captain America: The First Avenger"},{"t":"C","n":"One-Shot: Agent Carter"},{"t":"P","n":"Captain Marvel"},{"t":"P","n":"Iron Man"},{"t":"P","n":"The Incredible Hulk"},{"t":"P","n":"Iron Man 2"},{"t":"C","n":"One-Shot: A Funny Thing Happened on the Way to Thor’s Hammer"},{"t":"P","n":"Thor"},{"t":"C","n":"One-Shot: The Consultant"},{"t":"P","n":"The Avengers"},{"t":"C","n":"One-Shot: Item 47"},{"t":"P","n":"Thor: The Dark World"},{"t":"P","n":"Iron Man 3"},{"t":"C","n":"One-Shot: All Hail the King"},{"t":"P","n":"Captain America: The Winter Soldier"},{"t":"P","n":"Guardians of the Galaxy"},{"t":"P","n":"Guardians of the Galaxy Vol. 2"},{"t":"S","n":"I Am Groot S1"},{"t":"S","n":"I Am Groot S2"},{"t":"S","n":"Daredevil S1"},{"t":"S","n":"Jessica Jones S1"},{"t":"P","n":"Avengers: Age of Ultron"},{"t":"P","n":"Ant-Man"},{"t":"S","n":"Daredevil S2"},{"t":"S","n":"Luke Cage S1"},{"t":"S","n":"Iron Fist S1"},{"t":"S","n":"The Defenders"},{"t":"P","n":"Captain America: Civil War"},{"t":"P","n":"Black Widow"},{"t":"P","n":"Black Panther"},{"t":"P","n":"Spider-Man: Homecoming"},{"t":"S","n":"The Punisher S1"},{"t":"P","n":"Doctor Strange"},{"t":"S","n":"Jessica Jones S2"},{"t":"S","n":"Luke Cage S2"},{"t":"P","n":"Thor: Ragnarok"},{"t":"S","n":"Iron Fist S2"},{"t":"S","n":"Daredevil S3"},{"t":"S","n":"The Punisher S2"},{"t":"S","n":"Jessica Jones S3"},{"t":"P","n":"Ant-Man and the Wasp"},{"t":"P","n":"Avengers: Infinity War"},{"t":"P","n":"Avengers: Endgame"},{"t":"S","n":"Loki S1"},{"t":"S","n":"Loki S2"},{"t":"S","n":"WandaVision"},{"t":"P","n":"Thor: Love and Thunder"},{"t":"P","n":"Shang-Chi and the Legend of the Ten Rings"},{"t":"S","n":"The Falcon and the Winter Soldier"},{"t":"P","n":"Spider-Man: Far From Home"},{"t":"P","n":"Eternals"},{"t":"P","n":"Spider-Man: No Way Home"},{"t":"P","n":"Doctor Strange in the Multiverse of Madness"},{"t":"S","n":"Hawkeye"},{"t":"S","n":"Moon Knight"},{"t":"P","n":"Black Panther: Wakanda Forever"},{"t":"S","n":"Echo"},{"t":"S","n":"She-Hulk: Attorney at Law"},{"t":"S","n":"Ms. Marvel"},{"t":"S","n":"Ironheart"},{"t":"C","n":"Werewolf By Night"},{"t":"S","n":"Secret Invasion"},{"t":"C","n":"The Guardians of the Galaxy Holiday Special"},{"t":"P","n":"The Marvels"},{"t":"P","n":"Ant-Man and the Wasp: Quantumania"},{"t":"P","n":"Guardians of the Galaxy Vol. 3"},{"t":"S","n":"Agatha All Along"},{"t":"S","n":"Daredevil: Born Again S1"},{"t":"S","n":"Wonder Man"},{"t":"P","n":"Captain America: Brave New World"},{"t":"P","n":"Thunderbolts*"},{"t":"S","n":"Daredevil: Born Again S2"},{"t":"C","n":"The Punisher: One Last Kill"},{"t":"P","n":"Spider-Man: Brand New Day"},{"t":"S","n":"VisionQuest"}]},"10005":{"nombre":"Tierra 10005 (Fox)","items":[{"t":"P","n":"X-Men: First Class"},{"t":"P","n":"X-Men Origins: Wolverine"},{"t":"P","n":"X-Men"},{"t":"P","n":"X2"},{"t":"P","n":"X-Men: The Last Stand"},{"t":"P","n":"The Wolverine"},{"t":"P","n":"X-Men: Days of Future Past"},{"t":"P","n":"X-Men: Apocalypse"},{"t":"P","n":"Dark Phoenix"},{"t":"P","n":"Deadpool"},{"t":"P","n":"Deadpool 2"},{"t":"P","n":"Logan"},{"t":"P","n":"Deadpool & Wolverine"}]},"1610B":{"nombre":"Tierra 1610B (Spider-Verse)","items":[{"t":"P","n":"Spider-Man: Into the Spider-Verse"},{"t":"P","n":"Spider-Man: Across the Spider-Verse"},{"t":"P","n":"Spider-Man: Beyond the Spider-Verse"}]},"688":{"nombre":"Tierra 688 (SSU)","items":[{"t":"P","n":"Madame Web"},{"t":"P","n":"Kraven the Hunter"},{"t":"P","n":"Venom"},{"t":"P","n":"Morbius"},{"t":"P","n":"Venom: Let There Be Carnage"},{"t":"P","n":"Venom: The Last Dance"}]}},"orden":["616","10005","1610B","688"]}</script>
 <script>
 const ESTATUS = { "🛡️": "Activo", "🪦": "Fallecido", "🏡": "Retirado", "🌌": "En el cosmos", "🔴": "En recuperación", "❓": "Desconocido" };
 const TEMAS = {
@@ -303,7 +310,7 @@ const nTit = a => (a || []).filter(t => t[0] !== "~").length;
 
 
 const SEMILLA = { equipos: [], heroes: [], top5: [] };
-let E = { cat: null, m: null, c: {} }, DB = null, ASSETS = null, puedeEditar = false, modoEdicion = false, expId = null;
+let E = { cat: null, m: null, c: {}, p: null }, DB = null, ASSETS = null, puedeEditar = false, modoEdicion = false, expId = null;
 let seccion = "favoritos", equipoActivo = "todos", estatusActivo = "todos", lista = [], abierto = null;
 let pendBorrar = "", tierraActiva = "616", filtroCron = "todas", editItem = -1, cola = Promise.resolve(), migrado = false, rec = null, arr = null;
 const C = () => E.cat || SEMILLA;
@@ -325,8 +332,10 @@ function vm(h, c, rank) {
 }
 function heroesDe(id) { const c = C(); return c.heroes.filter(h => h.eq === id).map(h => vm(h, c)); }
 function todosLosHeroes() { const c = C(); return c.heroes.map(h => vm(h, c)).sort((a, b) => a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" })); }
-function topVM() { const c = C(); return c.top5.map(id => c.heroes.find(h => h.id === id)).filter(Boolean).map((h, i) => vm(h, c, i + 1)); }
-function buscar(id) { const c = C(), h = c.heroes.find(x => x.id === id); if (!h) return null; const r = seccion === "favoritos" ? c.top5.indexOf(id) + 1 : 0; return vm(h, c, r || undefined); }
+const topIds = () => ((E.p && E.p.top5) || []);
+const favBtn = p => { const on = topIds().includes(p.id); return `<button class="fav-btn${on ? " on" : ""}" data-fav="${esc(p.id)}" aria-pressed="${on}" aria-label="${on ? "Quitar de mis favoritos" : "Agregar a mis favoritos"}">${on ? "★" : "☆"}</button>`; };
+function topVM() { const c = C(); return topIds().map(id => c.heroes.find(h => h.id === id)).filter(Boolean).map((h, i) => vm(h, c, i + 1)); }
+function buscar(id) { const c = C(), h = c.heroes.find(x => x.id === id); if (!h) return null; const r = seccion === "favoritos" ? topIds().indexOf(id) + 1 : 0; return vm(h, c, r || undefined); }
 
 function setColor(col) { const r = document.documentElement.style; r.setProperty("--ac", col[0]); r.setProperty("--osc", col[1]); r.setProperty("--tinta", col[2]); }
 function derivar(hex) {
@@ -364,21 +373,21 @@ function refrescar() {
 }
 function mutar(fn, msg) {
   if (!puedeEditar) return;
-  const c = clon(C()); fn(c); E.cat = c; pendBorrar = "";
+  const c = clon(C()); fn(c); delete c.top5; E.cat = c; pendBorrar = "";
   refrescar(); escribir("catalogo", c); limpiarHuerfanas(c); if (msg !== false) aviso(msg || "Guardado ✓");
 }
 function dosToques(clave) { if (pendBorrar === clave) { pendBorrar = ""; return true; } pendBorrar = clave; refrescar(); return false; }
 
 /* ---------- Héroes ---------- */
 function pintarTarjetas() {
-  if (!lista.length) { $("grid").innerHTML = '<div class="vacio">No hay personajes con ese filtro. Prueba otra búsqueda o estatus.</div>'; return; }
-  const mov = editando() && ((seccion === "heroes" && equipoActivo !== "todos") || seccion === "favoritos");
+  if (!lista.length) { $("grid").innerHTML = seccion === "favoritos" ? '<div class="vacio">Todavía no tienes héroes favoritos. Toca ☆ en cualquier héroe de «Héroes y equipos», o elige uno en la lista de abajo.</div>' : '<div class="vacio">No hay personajes con ese filtro. Prueba otra búsqueda o estatus.</div>'; return; }
+  const mov = (editando() && seccion === "heroes" && equipoActivo !== "todos") || (seccion === "favoritos" && !!UID);
   $("grid").innerHTML = lista.map((p, i) => `<div class="celda"><button class="tarjeta" data-i="${i}" aria-label="Abrir expediente de ${esc(p.nombre)}">
       <div class="badge">${p.estatus} ${ESTATUS[p.estatus] || ""}</div>
-      <div class="avatar">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">` : '<span class="qm">?</span>'}</div>
+      <div class="avatar">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-ruta="${esc(p.foto)}" onerror="imgFallo(this)">` : '<span class="qm">?</span>'}</div>
       ${p.rank ? `<div class="rank">#${p.rank}</div>` : ""}
       <div class="info"><div class="nombre">${esc(p.nombre)}</div><div class="real">${esc(p.real)}</div><span class="tipo">${esc(p.tipo)}</span>${nTit(p.tit) ? ` <span class="cuenta">🎞️ ${nTit(p.tit)}</span>` : ""}${p.conf === false ? '<div class="sinconf">⚠️ Sin confirmar</div>' : ""}</div>
-    </button>${mov ? `<div class="mov"><button data-mv="-1" data-i="${i}" aria-label="Mover antes">◀</button><button data-mv="1" data-i="${i}" aria-label="Mover después">▶</button>${seccion === "favoritos" ? `<button data-qt="${i}" aria-label="Quitar de favoritos">✖</button>` : ""}</div>` : ""}</div>`).join("");
+    </button>${mov ? `<div class="mov"><button data-mv="-1" data-i="${i}" aria-label="Mover antes">◀</button><button data-mv="1" data-i="${i}" aria-label="Mover después">▶</button>${seccion === "favoritos" ? `<button data-qt="${i}" aria-label="Quitar de favoritos">✖</button>` : ""}</div>` : ""}${UID ? favBtn(p) : ""}</div>`).join("");
 }
 function aplicarFiltros() {
   mostrar(); construirPills();
@@ -393,7 +402,7 @@ function aplicarFiltros() {
   $("contador").innerText = `${lista.length} de ${base.length} héroes`;
   $("sede").hidden = !(eq && (eq.nota || eq.sede));
   $("sede").innerHTML = eq ? (eq.nota ? esc(eq.nota) : (eq.sede ? `Base: <b>${esc(eq.sede)}</b>` : "")) : "";
-  const lg = eq ? logoDe(eq) : null; $("logo-eq").hidden = !lg; if (lg) $("logo-img").src = lg;
+  const lg = eq ? logoDe(eq) : null; $("logo-eq").hidden = !lg; if (lg) { const im = $("logo-img"); im.classList.remove("rota"); im.dataset.ruta = lg; delete im.dataset.reint; im.src = lg; }
   $("tit-eq").hidden = !eq; if (eq) $("tit-eq").innerHTML = bloqueTitulos(titulosEq(eq), "Películas y series del equipo", true);
   renderPanelEq(eq); pintarTarjetas();
 }
@@ -428,10 +437,11 @@ function nuevoHeroe() {
   const p = buscar(id); if (p) { abierto = null; pintarExp(p); $("velo").hidden = false; document.body.classList.add("bloqueado"); }
 }
 $("panel-eq").addEventListener("click", ev => {
-  const b = ev.target.closest("button"); if (!b || !puedeEditar) return;
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.id === "top-add") { const v = $("top-sel").value; if (v) mutarTop(p => { if (!p.top5.includes(v)) p.top5.push(v); }); return; }
+  if (!puedeEditar) return;
   const id = b.id, eq = equipoActivo;
   if (id === "h-add") nuevoHeroe();
-  else if (id === "top-add") { const v = $("top-sel").value; if (v) mutar(c => { if (!c.top5.includes(v)) c.top5.push(v); }, false); }
   else if (id === "rc") { if (dosToques("rc")) { E.cat = null; borrarDoc("catalogo"); equipoActivo = "todos"; refrescar(); aviso("Héroes y equipos restablecidos"); } }
   else if (id === "logo-quitar") mutar(c => { const e = eqDe(c, eq); if (e) e.logo = ""; });
   else if (id === "eq-guardar") {
@@ -446,7 +456,7 @@ $("panel-eq").addEventListener("click", ev => {
     const quitar = id === "eq-delm";
     mutar(c => {
       if (!quitar && !eqDe(c, "independientes")) c.equipos.push({ id: "independientes", nombre: "Sin equipo", sede: "", nota: "", color: TEMAS.independientes, pestana: false });
-      if (quitar) { const ids = c.heroes.filter(h => h.eq === eq).map(h => h.id); c.heroes = c.heroes.filter(h => h.eq !== eq); c.top5 = c.top5.filter(x => !ids.includes(x)); }
+      if (quitar) { c.heroes = c.heroes.filter(h => h.eq !== eq); }
       else c.heroes.forEach(h => { if (h.eq === eq) h.eq = "independientes"; });
       c.equipos = c.equipos.filter(e => e.id !== eq);
     }, "Equipo eliminado");
@@ -464,18 +474,22 @@ $("filtros").addEventListener("click", ev => {
 });
 $("buscador").addEventListener("input", aplicarFiltros);
 $("grid").addEventListener("click", ev => {
+  const fb = ev.target.closest("[data-fav]"); if (fb) { alternarFav(fb.dataset.fav); return; }
   const m = ev.target.closest("[data-mv],[data-qt]");
   if (m) { moverCelda(m); return; }
   const t = ev.target.closest(".tarjeta"); if (t) abrir(+t.dataset.i);
 });
+function mutarTop(fn) {
+  if (!UID) return;
+  const p = clon(E.p || {}); p.top5 = p.top5 || []; p.prefs = p.prefs || {}; fn(p); E.p = p; refrescar(); escribir("personal", p);
+}
+function alternarFav(id) { mutarTop(p => { p.top5 = p.top5.includes(id) ? p.top5.filter(x => x !== id) : p.top5.concat(id); }); }
 function moverCelda(b) {
-  if (!puedeEditar) return;
-  if (b.dataset.qt !== undefined) { const id = lista[+b.dataset.qt].id; mutar(c => { c.top5 = c.top5.filter(x => x !== id); }, false); return; }
+  if (b.dataset.qt !== undefined) { if (!UID) return; const id = lista[+b.dataset.qt].id; mutarTop(p => { p.top5 = p.top5.filter(x => x !== id); }); return; }
   const i = +b.dataset.i, d = +b.dataset.mv, a = lista[i], o = lista[i + d]; if (!a || !o) return;
-  mutar(c => {
-    if (seccion === "favoritos") { const x = c.top5.indexOf(a.id), y = c.top5.indexOf(o.id); [c.top5[x], c.top5[y]] = [c.top5[y], c.top5[x]]; }
-    else { const x = c.heroes.findIndex(h => h.id === a.id), y = c.heroes.findIndex(h => h.id === o.id); [c.heroes[x], c.heroes[y]] = [c.heroes[y], c.heroes[x]]; }
-  }, false);
+  if (seccion === "favoritos") { if (!UID) return; mutarTop(p => { const x = p.top5.indexOf(a.id), y = p.top5.indexOf(o.id); if (x < 0 || y < 0) return; [p.top5[x], p.top5[y]] = [p.top5[y], p.top5[x]]; }); return; }
+  if (!puedeEditar) return;
+  mutar(c => { const x = c.heroes.findIndex(h => h.id === a.id), y = c.heroes.findIndex(h => h.id === o.id); [c.heroes[x], c.heroes[y]] = [c.heroes[y], c.heroes[x]]; }, false);
 }
 
 /* ---------- Expediente ---------- */
@@ -483,7 +497,6 @@ function abrir(i) { abierto = document.activeElement; pintarExp(lista[i]); $("ve
 function cerrar() { expId = null; $("velo").hidden = true; document.body.classList.remove("bloqueado"); if (abierto) abierto.focus(); }
 function editorHTML(p) {
   const c = C(), h = c.heroes.find(x => x.id === p.id); if (!h) return "";
-  const enTop = c.top5.includes(p.id);
   return `<div class="editor"><h3>Editar expediente</h3>
     <label for="ed-nombre">Nombre</label><input id="ed-nombre" value="${esc(h.nombre)}">
     <label for="ed-real">Identidad real</label><input id="ed-real" value="${esc(h.real || "")}">
@@ -495,13 +508,13 @@ function editorHTML(p) {
     <label class="chk"><input type="checkbox" id="ed-conf"${h.conf === false ? " checked" : ""}> Sin confirmar ⚠️</label>
     <label for="ed-res">Resumen</label><textarea id="ed-res" rows="8">${esc(h.desc || "")}</textarea>
     <label for="ed-tit">Películas y series propias (una por línea; empieza con ~ si aún no se estrena)</label><textarea id="ed-tit" rows="5">${esc(titulosDe(h).join("\n"))}</textarea>
-    <div class="ed-acc"><button id="ed-guardar">Guardar cambios</button>${ASSETS ? '<label class="btn-file">📷 Cambiar foto<input type="file" accept="image/*" id="archivo"></label>' : ""}${h.f ? '<button id="ed-qfoto" class="sec">Quitar foto subida</button>' : ""}<button id="ed-top" class="sec">${enTop ? "★ Quitar de favoritos" : "☆ Agregar a favoritos"}</button><button id="ed-del" class="peligro">${pendBorrar === "hero" ? "¿Seguro? Eliminar" : "🗑️ Eliminar héroe"}</button></div><p class="ed-msg">Si el selector de fotos no se abre en tu celular, mándame la imagen por el chat y yo la subo.</p></div>`;
+    <div class="ed-acc"><button id="ed-guardar">Guardar cambios</button>${ASSETS ? '<label class="btn-file">📷 Cambiar foto<input type="file" accept="image/*" id="archivo"></label>' : ""}${h.f ? '<button id="ed-qfoto" class="sec">Quitar foto subida</button>' : ""}<button id="ed-del" class="peligro">${pendBorrar === "hero" ? "¿Seguro? Eliminar" : "🗑️ Eliminar héroe"}</button></div><p class="ed-msg">Si el selector de fotos no se abre en tu celular, mándame la imagen por el chat y yo la subo.</p></div>`;
 }
 function pintarExp(p) {
   expId = p.id;
   $("exp-cuerpo").innerHTML = `
     <div class="sello">CONFIDENCIAL</div>
-    <div class="exp-top"><div class="exp-av">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}">` : '<span class="qm">?</span>'}</div><div><h2 class="exp-nombre" id="exp-nombre">${esc(p.nombre)}</h2>${p.rank ? `<div style="color:var(--oro);font-size:14px;margin-top:4px">Mi favorito #${p.rank}</div>` : ""}</div></div>
+    <div class="exp-top"><div class="exp-av">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" data-ruta="${esc(p.foto)}" onerror="imgFallo(this)">` : '<span class="qm">?</span>'}</div><div><h2 class="exp-nombre" id="exp-nombre">${esc(p.nombre)}</h2>${p.rank ? `<div style="color:var(--oro);font-size:14px;margin-top:4px">Mi favorito #${p.rank}</div>` : ""}</div></div>
     <dl class="datos">
       <dt>Identidad real</dt><dd>${esc(p.real) || "—"}</dd>
       <dt>Clasificación</dt><dd>${esc(p.tipo) || "—"}</dd>
@@ -510,7 +523,7 @@ function pintarExp(p) {
       <dt>Base</dt><dd>${esc(p.sede) || "Sin base"}</dd>
       ${p.conf === false ? "<dt>Membresía</dt><dd>⚠️ Sin confirmar</dd>" : ""}
     </dl>
-    <div class="resumen"><h3>Resumen</h3>${esc(p.desc)}</div>${bloqueTitulos(p.tit, "Películas y series propias")}` + (editando() ? editorHTML(p) : "");
+    <div class="resumen"><h3>Resumen</h3>${esc(p.desc)}</div>${bloqueTitulos(p.tit, "Películas y series propias")}${UID ? `<div class="ed-acc"><button id="dos-fav" class="btn${topIds().includes(p.id) ? " sec" : ""}">${topIds().includes(p.id) ? "★ Quitar de mis favoritos" : "☆ Agregar a mis favoritos"}</button></div>` : ""}` + (editando() ? editorHTML(p) : "");
 }
 function guardarHeroe(id) {
   const v = k => $(k).value.trim(), pres = $("exp-cuerpo").querySelector('.est-op [aria-pressed="true"]');
@@ -526,13 +539,14 @@ function guardarHeroe(id) {
   });
 }
 $("exp-cuerpo").addEventListener("click", ev => {
-  const b = ev.target.closest("button"); if (!b || !editando() || !expId) return;
+  const b = ev.target.closest("button"); if (!b || !expId) return;
+  if (b.id === "dos-fav") { alternarFav(expId); return; }
+  if (!editando()) return;
   if (b.dataset.e) { $("exp-cuerpo").querySelectorAll(".est-op button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); return; }
   const id = expId;
   if (b.id === "ed-guardar") guardarHeroe(id);
   else if (b.id === "ed-qfoto") mutar(c => { const h = c.heroes.find(x => x.id === id); if (h) delete h.f; });
-  else if (b.id === "ed-top") mutar(c => { c.top5 = c.top5.includes(id) ? c.top5.filter(x => x !== id) : c.top5.concat(id); });
-  else if (b.id === "ed-del") { if (dosToques("hero")) { cerrar(); mutar(c => { c.heroes = c.heroes.filter(h => h.id !== id); c.top5 = c.top5.filter(x => x !== id); }, "Héroe eliminado"); } }
+  else if (b.id === "ed-del") { if (dosToques("hero")) { cerrar(); mutar(c => { c.heroes = c.heroes.filter(h => h.id !== id); }, "Héroe eliminado"); } }
 });
 $("cerrar").addEventListener("click", cerrar);
 $("velo").addEventListener("click", ev => { if (ev.target === $("velo")) cerrar(); });
@@ -542,16 +556,16 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") { if (!$("
 function renderFavoritos() {
   lista = topVM(); $("tit-top").textContent = `Mis ${lista.length} héroes favoritos`; pintarTarjetas();
   const c = C();
-  if (editando()) {
-    const libres = c.heroes.filter(h => !c.top5.includes(h.id)).sort((a, b) => a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" }));
+  if (UID) {
+    const libres = c.heroes.filter(h => !topIds().includes(h.id)).sort((a, b) => a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" }));
     $("panel-eq").hidden = false;
     $("panel-eq").innerHTML = `<label for="top-sel">Agregar a mis héroes favoritos</label><div class="fila-in"><select id="top-sel">${libres.map(h => `<option value="${esc(h.id)}">${esc(h.nombre)}</option>`).join("")}</select><button id="top-add" class="btn">➕ Agregar</button></div>`;
   } else $("panel-eq").hidden = true;
   const filas = [];
   tierras().forEach(t => { const m = marcasDe(t.id); t.items.forEach(i => { if (m[i.n] === 2) filas.push({ i, t }); }); });
-  $("favs-lista").innerHTML = filas.length ? filas.map(({ i, t }) => `<li class="fila vista"><div class="tit"><b>${esc(i.n)}</b><small>${TIPO[i.t][0]} ${TIPO[i.t][1]} · ${esc(t.nombre)}</small></div>${puedeEditar ? `<button class="b-fav" data-t="${esc(t.id)}" data-n="${esc(i.n)}" aria-pressed="true" aria-label="Quitar ${esc(i.n)} de favoritos">⭐</button>` : ""}</li>`).join("") : '<li class="vacio">Aún no hay películas ni series favoritas.</li>';
+  $("favs-lista").innerHTML = filas.length ? filas.map(({ i, t }) => `<li class="fila vista"><div class="tit"><b>${esc(i.n)}</b><small>${TIPO[i.t][0]} ${TIPO[i.t][1]} · ${esc(t.nombre)}</small></div>${UID ? `<button class="b-fav" data-t="${esc(t.id)}" data-n="${esc(i.n)}" aria-pressed="true" aria-label="Quitar ${esc(i.n)} de favoritos">⭐</button>` : ""}</li>`).join("") : '<li class="vacio">Aún no hay películas ni series favoritas.</li>';
 }
-$("favs-lista").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b && puedeEditar) marcar(b.dataset.t, b.dataset.n, "fav"); });
+$("favs-lista").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b && UID) marcar(b.dataset.t, b.dataset.n, "fav"); });
 
 /* ---------- Universos ---------- */
 function tierras() {
@@ -577,7 +591,7 @@ function marcasDe(k) {
   return r;
 }
 function marcar(k, titulo, tipo) {
-  if (!puedeEditar) return;
+  if (!UID) return;
   const m = marcasDe(k), antes = m[titulo] || 0;
   m[titulo] = tipo === "fav" ? (antes === 2 ? 1 : 2) : (antes ? 0 : 1);
   if (!m[titulo]) delete m[titulo];
@@ -604,7 +618,7 @@ function renderCron() {
   $("cron-cont").innerText = `${vistas} vistas de ${items.length} · ⭐ ${favs} favoritas`;
   const filas = items.map((i, idx) => ({ ...i, idx, e: m[i.n] || 0 })).filter(i =>
     (filtroCron === "todas" || (filtroCron === "pendientes" && !i.e) || (filtroCron === "vistas" && i.e) || (filtroCron === "favoritas" && i.e === 2)) && i.n.toLowerCase().includes(q));
-  const dis = puedeEditar ? "" : " disabled";
+  const dis = UID ? "" : " disabled";
   const opciones = sel => Object.keys(TIPO).map(k => `<option value="${k}"${k === sel ? " selected" : ""}>${TIPO[k][0]} ${TIPO[k][1]}</option>`).join("");
   const alta = editando() ? `<li class="alta"><input id="add-nombre" placeholder="Título nuevo" aria-label="Título nuevo"><select id="add-tipo" aria-label="Tipo">${opciones("P")}</select><input id="add-pos" type="number" min="1" placeholder="Posición (opcional)" aria-label="Posición"><button id="add-ok">➕ Agregar</button></li>` : "";
   $("lista-cron").innerHTML = alta + (filas.length ? filas.map(i => i.idx === editItem && editando()
@@ -644,9 +658,9 @@ function nuevaTierra() {
 $("lista-cron").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
   if (b.id === "add-ok") { agregarTitulo(); return; }
-  if (!puedeEditar) return;
   const idx = +b.dataset.n;
-  if (b.dataset.a) { accionItem(b.dataset.a, idx); return; }
+  if (b.dataset.a) { if (puedeEditar) accionItem(b.dataset.a, idx); return; }
+  if (!UID) return;
   const it = tierra(tierraActiva).items[idx];
   if (it) marcar(tierraActiva, it.n, b.classList.contains("b-fav") ? "fav" : "ver");
 });
@@ -735,25 +749,53 @@ $("rec-ok").addEventListener("click", async () => {
 /* ---------- menús, edición y arranque ---------- */
 $("btn-editar").addEventListener("click", () => {
   modoEdicion = !modoEdicion; pendBorrar = ""; editItem = -1;
-  $("btn-editar").textContent = modoEdicion ? "✅ Listo" : "✏️ Editar"; refrescar();
+  $("btn-editar").textContent = modoEdicion ? "✅ Listo" : "✏️ Editar catálogo"; refrescar();
 });
 $("menu").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
   seccion = b.dataset.s; $("buscador").value = ""; pendBorrar = ""; aplicarFiltros();
 });
 
-/* ================= Cuentas, sincronización y copias de seguridad ================= */
-const MAX_IMG = 30, MAX_URL = 84000;
-const MAPA_IDS = { "1d869074521d083c0831a3a1bee2f930": "img/h/shuri.jpg", "a8808271629ca59b756ba65ae5aad97a": "img/h/joaquin.jpg", "00696a16f180ddc209702f402000dede": "img/h/tommy.jpg", "c9495f6b178431189d4be6f4501c9376": "img/l/new-avengers.webp" };
+/* ================= Cuentas, catálogo global y datos personales ================= */
+const MAX_IMG = 60, MAX_URL = 84000;
 const IMGT = {};
 let UID = null, EMAIL = "", F = null, FDB = null, FAUTH = null, pend = 0, ultimaSync = 0, listo = {}, srv = {}, previo = {}, nube = {};
-let desuscribir = [], primeraRevisada = false, baseLista = false, accModo = "entrar", resolverDlg = null;
+let desuscribir = [], primeraRevisada = false, baseLista = false, accModo = "entrar", resolverDlg = null, aterrizado = false, baseFallo = "", migradoNube = false, respaldoImg = null;
+const fallosImg = new Set();
 window.NX = window.NX || { fb: null };
 
 const idNuevo = () => Array.from(crypto.getRandomValues(new Uint8Array(12))).map(x => x.toString(16).padStart(2, "0")).join("");
 const aUrl = blob => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(new Error("lectura")); fr.readAsDataURL(blob); });
 const cargarImg = url => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("imagen")); im.src = url; });
 const fechaCorta = () => new Date().toISOString().slice(0, 10);
+
+/* ---------- imágenes: rutas estáticas con respaldo ---------- */
+function cargarRespaldo() {
+  if (!respaldoImg) respaldoImg = new Promise(res => { const s = document.createElement("script"); s.src = "respaldo-imagenes.js"; s.onload = () => res(window.IMG_RESPALDO || null); s.onerror = () => res(null); document.head.appendChild(s); });
+  return respaldoImg;
+}
+async function imgFallo(el) {
+  const r = el.getAttribute("data-ruta") || "";
+  if (!/^img\//.test(r) || el.dataset.reint) { el.classList.add("rota"); fallosImg.add(r || el.src); return; }
+  el.dataset.reint = "1"; console.error("No se pudo cargar la imagen:", el.src);
+  const R = await cargarRespaldo(), u = R && R[r];
+  if (u) { el.src = u; return; }
+  el.classList.add("rota"); fallosImg.add(r);
+  if (fallosImg.size === 1) aviso("No se encontraron algunas imágenes. Revisa que la carpeta img esté en GitHub (👤 Cuenta → Diagnóstico).");
+}
+window.imgFallo = imgFallo;
+async function diagnostico() {
+  const out = [], probar = async (nombre, url) => {
+    try { const r = await fetch(url + "?d=" + Date.now(), { cache: "no-store" }); out.push(`${r.ok ? "✔" : "✘"} ${nombre}: ${r.status} (${url})`); }
+    catch (e) { out.push(`✘ ${nombre}: sin respuesta (${url})`); }
+  };
+  await probar("Catálogo base", "datos/base.json"); await probar("Foto de ejemplo", "img/h/Iron-Man.jpg"); await probar("Logo de ejemplo", "img/l/avengers.webp"); await probar("Respaldo de imágenes", "respaldo-imagenes.js");
+  out.push("Página: " + String(location.href).split("#")[0]);
+  out.push("Catálogo en uso: " + (E.cat ? "global de Firebase" : (baseFallo ? "copia incluida en la página (" + baseFallo + ")" : "datos/base.json")));
+  out.push(`${C().heroes.length} héroes · ${C().equipos.length} equipos · ${tierras().length} Tierras · administrador: ${puedeEditar ? "sí" : "no"}`);
+  if (fallosImg.size) out.push("Imágenes que no cargaron: " + Array.from(fallosImg).slice(0, 6).join(", "));
+  return out.join("\n");
+}
 
 async function ajustarPeso(blob) {
   let url = await aUrl(blob);
@@ -771,19 +813,24 @@ async function ajustarPeso(blob) {
 }
 function textoErrorImagen(err) {
   const c = err && (err.code || err.message);
-  if (c === "limite") return `Llegaste al máximo de ${MAX_IMG} imágenes subidas por cuenta. Cambia o quita alguna foto subida e inténtalo de nuevo.`;
+  if (c === "limite") return `Se alcanzó el máximo de ${MAX_IMG} imágenes subidas al catálogo. Quita alguna e inténtalo de nuevo.`;
   if (c === "tamano") return "La imagen pesa demasiado, incluso comprimida. Prueba con una más pequeña.";
   return "No se pudo subir la imagen (" + (c || "error") + ").";
 }
 function guardarImagen(id, url) {
   IMG[id] = url; IMGT[id] = Date.now();
-  return seguir(F.setDoc(F.doc(FDB, "users", UID, "imagenes", id), { d: url, t: IMGT[id] }));
+  return seguir(F.setDoc(F.doc(FDB, "catalogo_imagenes", id), { d: url, t: IMGT[id] }));
 }
 function limpiarHuerfanas(cat) {
-  if (!F || !UID || !listo.catalogo) return;
+  if (!F || !UID || !puedeEditar || !listo.catalogo) return;
   const usados = new Set(); (cat.heroes || []).forEach(h => { if (h.f) usados.add(h.f); }); (cat.equipos || []).forEach(e => { if (e.logo) usados.add(e.logo); });
-  Object.keys(IMG).forEach(id => { if (!usados.has(id) && Date.now() - (IMGT[id] || 0) > 600000) { delete IMG[id]; seguir(F.deleteDoc(F.doc(FDB, "users", UID, "imagenes", id))).catch(() => {}); } });
+  Object.keys(IMG).forEach(id => { if (!usados.has(id) && Date.now() - (IMGT[id] || 0) > 600000) { delete IMG[id]; seguir(F.deleteDoc(F.doc(FDB, "catalogo_imagenes", id))).catch(() => {}); } });
 }
+const crearAssets = () => ({ async upload(blob) {
+  if (Object.keys(IMG).length >= MAX_IMG) throw Object.assign(new Error("limite"), { code: "limite" });
+  const url = await ajustarPeso(blob), id = idNuevo(); guardarImagen(id, url).catch(() => aviso("No se pudo guardar la imagen."));
+  return { id, url };
+} });
 
 /* ---------- diálogos ---------- */
 function preguntar({ titulo, texto, botones }) {
@@ -796,13 +843,17 @@ function preguntar({ titulo, texto, botones }) {
 }
 $("dlg-botones").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b && resolverDlg) resolverDlg(+b.dataset.i); });
 
-/* ---------- copias de seguridad ---------- */
+/* ---------- copias de seguridad (personales; el administrador también el catálogo) ---------- */
 function copiaActual() {
-  const c = clon(C()), u = {};
-  tierras().forEach(t => { u[t.id] = { nombre: t.nombre, items: t.items.map(i => ({ t: i.t, n: i.n })) }; }); u._o = tierras().map(t => t.id);
-  const usados = new Set(); c.heroes.forEach(h => { if (h.f) usados.add(h.f); }); c.equipos.forEach(e => { if (e.logo) usados.add(e.logo); });
-  const imagenes = {}; usados.forEach(id => { if (IMG[id]) imagenes[id] = IMG[id]; });
-  return { app: "nexus-l", version: 1, exportado: new Date().toISOString(), catalogo: c, universos: u, marcas: clon(E.m || {}), imagenes };
+  const r = { app: "nexus-l", version: 2, exportado: new Date().toISOString(), personal: { top5: topIds().slice(), prefs: clon((E.p && E.p.prefs) || {}) }, marcas: clon(E.m || {}) };
+  if (puedeEditar) {
+    const c = clon(C()); delete c.top5; const u = {};
+    tierras().forEach(t => { u[t.id] = { nombre: t.nombre, items: t.items.map(i => ({ t: i.t, n: i.n })) }; }); u._o = tierras().map(t => t.id);
+    const usados = new Set(); c.heroes.forEach(h => { if (h.f) usados.add(h.f); }); c.equipos.forEach(e => { if (e.logo) usados.add(e.logo); });
+    const imagenes = {}; usados.forEach(id => { if (IMG[id]) imagenes[id] = IMG[id]; });
+    r.catalogo = c; r.universos = u; r.imagenes = imagenes;
+  }
+  return r;
 }
 function descargarJSON(obj, nombre) {
   const b = new Blob([JSON.stringify(obj)], { type: "application/json" }), a = document.createElement("a");
@@ -821,75 +872,89 @@ function convertirCatalogo(cat, imgs) {
     else if (e.logo && !(imgs && imgs[e.logo])) delete e.logo;
     if (e.logo === undefined && !e.logoImg) { const b = SEMILLA.equipos.find(x => x.id === e.id); if (b && b.logoImg) e.logoImg = b.logoImg; }
   });
-  return cat;
+  delete cat.top5; return cat;
 }
-async function aplicarCopia(d) {
+const MAPA_IDS = { "1d869074521d083c0831a3a1bee2f930": "img/h/shuri.jpg", "a8808271629ca59b756ba65ae5aad97a": "img/h/joaquin.jpg", "00696a16f180ddc209702f402000dede": "img/h/tommy.jpg", "c9495f6b178431189d4be6f4501c9376": "img/l/new-avengers.webp" };
+function aplicarPersonal(top5, marcas, prefs) {
+  E.p = { top5: Array.isArray(top5) ? top5.slice() : [], prefs: prefs || {} }; E.m = marcas || {};
+  escribir("personal", E.p); escribir("marcas", E.m); refrescar();
+}
+function publicarCatalogo(d) {
+  if (!puedeEditar) return;
   const imgs = d.imagenes || {}, cat = convertirCatalogo(clon(d.catalogo), imgs);
   Object.entries(imgs).forEach(([id, u]) => { if (typeof u === "string" && /^data:image\/(jpeg|webp|png);base64,/.test(u) && u.length <= MAX_URL && (IMG[id] || Object.keys(IMG).length < MAX_IMG)) guardarImagen(id, u).catch(() => {}); });
-  E.cat = cat; E.c = d.universos || {}; E.m = d.marcas || {};
-  escribir("catalogo", cat); escribir("cron", E.c); escribir("marcas", E.m);
-  refrescar(); aviso("Copia importada ✓");
+  E.cat = cat; escribir("catalogo", cat);
+  if (d.universos) { E.c = d.universos; escribir("cron", E.c); }
+  refrescar(); aviso("Catálogo global publicado ✓");
 }
 async function importarArchivo(file) {
   let d; try { d = JSON.parse(await file.text()); } catch (e) { aviso("El archivo no es un JSON válido."); return; }
-  if (!d || d.app !== "nexus-l" || !d.catalogo || !Array.isArray(d.catalogo.heroes) || !Array.isArray(d.catalogo.equipos)) { aviso("Ese archivo no es una copia de Nexus-L."); return; }
-  const nT = Object.keys(d.universos || {}).filter(k => k !== "_o").length, nM = Object.keys(d.marcas || {}).length;
+  const top = d && d.personal && Array.isArray(d.personal.top5) ? d.personal.top5 : (d && d.catalogo && Array.isArray(d.catalogo.top5) ? d.catalogo.top5 : null);
+  if (!d || d.app !== "nexus-l" || (!top && !d.marcas)) { aviso("Ese archivo no es una copia de Nexus-L."); return; }
+  const marcas = d.marcas || {}, nM = Object.keys(marcas).length, nF = (top || []).length;
   const cuando = d.exportado ? new Date(d.exportado).toLocaleDateString("es") : "fecha desconocida";
   for (;;) {
-    const r = await preguntar({ titulo: "Importar copia de seguridad", texto: `La copia (${cuando}) tiene ${d.catalogo.heroes.length} héroes, ${d.catalogo.equipos.length} equipos, ${nT} Tierras y marcas en ${nM} Tierras. Reemplazará TODOS tus datos actuales en esta cuenta y en tus otros dispositivos. ¿Continuar?`,
-      botones: [{ t: "Descargar mi copia actual primero", v: "bajar" }, { t: "Reemplazar mis datos", v: "si", peligro: true }, { t: "Cancelar", v: "no", p: true }] });
+    const r = await preguntar({ titulo: "Importar copia de seguridad", texto: `La copia (${cuando}) trae ${nF} héroes favoritos y marcas de vistas y favoritas en ${nM} Tierras. Reemplazará SOLO tus favoritos y tus marcas en esta cuenta. No cambia el catálogo ni los datos de otros usuarios. ¿Continuar?`,
+      botones: [{ t: "Descargar mi copia actual primero", v: "bajar" }, { t: "Reemplazar mis datos personales", v: "si", peligro: true }, { t: "Cancelar", v: "no", p: true }] });
     if (r === "bajar") { descargarCopia(); continue; }
     if (r !== "si") return; break;
   }
-  await aplicarCopia(d);
+  aplicarPersonal(top, marcas, d.personal && d.personal.prefs); aviso("Copia importada ✓");
+  if (puedeEditar && d.catalogo && Array.isArray(d.catalogo.heroes) && Array.isArray(d.catalogo.equipos)) {
+    for (;;) {
+      const r2 = await preguntar({ titulo: "¿Publicar también el catálogo?", texto: `La copia trae un catálogo (${d.catalogo.heroes.length} héroes, ${d.catalogo.equipos.length} equipos). Si lo publicas, REEMPLAZA el catálogo global que ven todos los usuarios. ¿Quieres publicarlo?`,
+        botones: [{ t: "No, dejar el catálogo como está", v: "no", p: true }, { t: "Descargar el catálogo actual primero", v: "bajar" }, { t: "Sí, publicar para todos", v: "si", peligro: true }] });
+      if (r2 === "bajar") { descargarCopia(); continue; }
+      if (r2 === "si") publicarCatalogo(d); break;
+    }
+  }
 }
 document.addEventListener("change", ev => {
   const t = ev.target; if (!t || t.id !== "importar" || !t.files || !t.files[0]) return;
   const f = t.files[0]; try { t.value = ""; } catch (e) {} importarArchivo(f);
 });
 
-/* ---------- primera sincronización con datos del dispositivo ---------- */
+/* ---------- primera sincronización ---------- */
+async function migrarNube() {
+  if (migradoNube) return; migradoNube = true;
+  if (nube.personal) return;
+  try {
+    const s = await F.getDoc(F.doc(FDB, "users", UID, "data", "catalogo"));
+    if (s.exists()) { const t = (s.data().top5 || []); if (t.length) { mutarTop(p => { p.top5 = t.slice(); }); aviso("Recuperé tus héroes favoritos de tu cuenta anterior ✓"); } }
+  } catch (e) {}
+}
 function leerLegacy() {
   try {
     const g = k => { const v = localStorage.getItem("nexus-doc:nexus/" + k); return v && v !== "__borrado__" ? JSON.parse(v) : null; };
-    const cat = g("catalogo"), cron = g("cron"), mar = g("marcas");
-    return cat || cron || mar ? { cat, cron, mar } : null;
+    const cat = g("catalogo"), mar = g("marcas");
+    return (cat && (cat.top5 || []).length) || (mar && Object.keys(mar).length) ? { cat, mar } : null;
   } catch (e) { return null; }
 }
-function imagenesLegacy(cat) {
-  const r = {}; const ids = [];
-  (cat && cat.heroes || []).forEach(h => { if (h.f) ids.push(h.f); }); (cat && cat.equipos || []).forEach(e => { if (e.logo) ids.push(e.logo); });
-  ids.forEach(id => { if (MAPA_IDS[id]) return; try { const u = localStorage.getItem("nexus-blob:" + id); if (u && u.length <= MAX_URL) r[id] = u; } catch (e) {} });
-  return r;
-}
-function legacyComoCopia(l) {
-  const imgs = imagenesLegacy(l.cat), cat = convertirCatalogo(clon(l.cat || C()), imgs);
-  return { app: "nexus-l", version: 1, exportado: new Date().toISOString(), catalogo: cat, universos: l.cron || {}, marcas: l.mar || {}, imagenes: imgs };
-}
-async function subirLegacy(l) { await aplicarCopia(legacyComoCopia(l)); }
+const legacyComoCopia = l => ({ app: "nexus-l", version: 2, exportado: new Date().toISOString(), personal: { top5: (l.cat && l.cat.top5) || [], prefs: {} }, marcas: l.mar || {} });
 async function revisarPrimeraSync() {
-  if (primeraRevisada || !baseLista || !navigator.onLine || !(srv.catalogo && srv.universos && srv.marcas)) return;
+  if (primeraRevisada || !baseLista || !navigator.onLine || !(srv.personal && srv.marcas)) return;
   primeraRevisada = true;
+  await migrarNube();
   const flag = "nexus-legacy-ok:" + UID, l = leerLegacy();
   if (!l || localStorage.getItem(flag)) return;
-  const nubeVacia = !nube.catalogo && !nube.universos && !nube.marcas;
-  const nH = l.cat ? (l.cat.heroes || []).length : 0, nM = l.mar ? Object.keys(l.mar).length : 0;
+  const nubeVacia = !nube.personal && !nube.marcas && topIds().length === 0;
+  const nF = l.cat ? (l.cat.top5 || []).length : 0, nM = l.mar ? Object.keys(l.mar).length : 0, c = legacyComoCopia(l);
   if (nubeVacia) {
-    const r = await preguntar({ titulo: "Datos encontrados en este dispositivo", texto: `Encontré datos de la versión anterior de Nexus-L guardados en este dispositivo (${nH} héroes y marcas en ${nM} Tierras). Tu cuenta todavía no tiene datos. ¿Quieres subirlos a tu cuenta?`,
-      botones: [{ t: "Subir a mi cuenta", v: "subir", p: true }, { t: "Empezar con datos nuevos", v: "nuevo" }, { t: "Decidir más tarde", v: "luego" }] });
-    if (r === "subir") { await subirLegacy(l); localStorage.setItem(flag, "1"); } else if (r === "nuevo") localStorage.setItem(flag, "1");
+    const r = await preguntar({ titulo: "Datos encontrados en este dispositivo", texto: `Encontré datos personales de la versión anterior guardados en este dispositivo (${nF} héroes favoritos y marcas en ${nM} Tierras). Tu cuenta todavía no tiene datos personales. ¿Quieres subirlos a tu cuenta?`,
+      botones: [{ t: "Subir a mi cuenta", v: "subir", p: true }, { t: "Empezar de cero", v: "nuevo" }, { t: "Decidir más tarde", v: "luego" }] });
+    if (r === "subir") { aplicarPersonal(c.personal.top5, c.marcas, {}); localStorage.setItem(flag, "1"); } else if (r === "nuevo") localStorage.setItem(flag, "1");
     return;
   }
   for (;;) {
-    const r = await preguntar({ titulo: "Este dispositivo y tu cuenta tienen datos", texto: "Tu cuenta ya tiene datos en la nube y este dispositivo guarda datos de la versión anterior. No cambio nada sin tu permiso. ¿Qué quieres hacer?",
+    const r = await preguntar({ titulo: "Este dispositivo y tu cuenta tienen datos", texto: "Tu cuenta ya tiene favoritos o marcas en la nube y este dispositivo guarda datos de la versión anterior. No cambio nada sin tu permiso. ¿Qué quieres hacer?",
       botones: [{ t: "Descargar copia de lo de este dispositivo", v: "bajar" }, { t: "Conservar lo de mi cuenta", v: "nube", p: true }, { t: "Reemplazar mi cuenta con lo de este dispositivo", v: "local", peligro: true }, { t: "Decidir más tarde", v: "luego" }] });
-    if (r === "bajar") { descargarJSON(legacyComoCopia(l), "nexus-l-datos-del-dispositivo"); continue; }
+    if (r === "bajar") { descargarJSON(c, "nexus-l-datos-del-dispositivo"); continue; }
     if (r === "nube") { localStorage.setItem(flag, "1"); return; }
     if (r === "local") {
-      const ok = await preguntar({ titulo: "¿Reemplazar los datos de tu cuenta?", texto: "Se sobrescribirán tus datos en la nube con los de este dispositivo. Esto no se puede deshacer, salvo que antes descargues una copia de tu cuenta.",
+      const ok = await preguntar({ titulo: "¿Reemplazar los datos de tu cuenta?", texto: "Se sobrescribirán tus favoritos y marcas en la nube con los de este dispositivo. No se puede deshacer, salvo que antes descargues una copia de tu cuenta.",
         botones: [{ t: "Descargar copia de mi cuenta primero", v: "bajar" }, { t: "Sí, reemplazar", v: "si", peligro: true }, { t: "Cancelar", v: "no", p: true }] });
-      if (ok === "bajar") { descargarCopia(); }
-      if (ok === "si") { await subirLegacy(l); localStorage.setItem(flag, "1"); return; }
+      if (ok === "bajar") descargarCopia();
+      if (ok === "si") { aplicarPersonal(c.personal.top5, c.marcas, {}); localStorage.setItem(flag, "1"); return; }
       continue;
     }
     return;
@@ -897,7 +962,7 @@ async function revisarPrimeraSync() {
 }
 
 /* ---------- estado de sincronización ---------- */
-const todosListos = () => !!(listo.catalogo && listo.universos && listo.marcas);
+const todosListos = () => !!(listo.catalogo && listo.universos && listo.marcas && listo.personal);
 function estadoSync() {
   if (!navigator.onLine) return { clase: "off", txt: pend ? `⚠️ Sin conexión · ${pend} pendiente${pend > 1 ? "s" : ""}` : "⚠️ Sin conexión" };
   if (!todosListos()) return { clase: "pend", txt: "⏳ Sincronizando…" };
@@ -916,14 +981,15 @@ window.addEventListener("online", () => { actualizarSync(); revisarPrimeraSync()
 window.addEventListener("offline", actualizarSync);
 
 /* ---------- cuenta ---------- */
+let diagTexto = "";
 function pintarCuenta() {
   const e = estadoSync(), hora = ultimaSync ? new Date(ultimaSync).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }) : "—";
-  $("cuenta-cuerpo").innerHTML = `<p class="cta-linea"><b>Cuenta:</b> ${esc(EMAIL)}</p>
+  $("cuenta-cuerpo").innerHTML = `<p class="cta-linea"><b>Cuenta:</b> ${esc(EMAIL)}${puedeEditar ? " · administrador" : ""}</p>
     <p class="cta-linea"><b>Estado:</b> <span class="chip-sync ${e.clase}">${esc(e.txt)}</span></p>
-    <p class="ed-msg">Último cambio confirmado en la nube: ${hora}. Imágenes subidas: ${Object.keys(IMG).length} de ${MAX_IMG}.</p>
-    <div class="ed-acc"><button id="cta-exportar" class="btn">⬇️ Exportar copia (JSON)</button><label class="btn-file sec">⬆️ Importar copia<input type="file" id="importar" accept="application/json,.json"></label></div>
-    <div class="ed-acc"><button id="cta-clave" class="btn sec">Cambiar contraseña (por correo)</button><button id="cta-salir" class="btn peligro">Cerrar sesión</button></div>
-    <p class="ed-msg" id="cta-msg" role="status"></p>`;
+    <p class="ed-msg">Último cambio confirmado en la nube: ${hora}. Tus favoritos y marcas son solo tuyos; el catálogo es el mismo para todos.</p>
+    <div class="ed-acc"><button id="cta-exportar" class="btn">⬇️ Exportar mis datos (JSON)</button><label class="btn-file sec">⬆️ Importar copia<input type="file" id="importar" accept="application/json,.json"></label></div>
+    <div class="ed-acc"><button id="cta-clave" class="btn sec">Cambiar contraseña (por correo)</button><button id="cta-diag" class="btn sec">🔎 Diagnóstico</button><button id="cta-salir" class="btn peligro">Cerrar sesión</button></div>
+    <p class="ed-msg" id="cta-msg" role="status"></p>${diagTexto ? `<div class="diag">${esc(diagTexto)}</div>` : ""}`;
 }
 async function cerrarSesion() {
   if (pend > 0) {
@@ -941,6 +1007,7 @@ $("cuenta").addEventListener("click", async ev => {
   const b = ev.target.closest("button"); if (!b) return;
   if (b.id === "cta-exportar") descargarCopia();
   else if (b.id === "cta-salir") { $("cuenta").hidden = true; cerrarSesion(); }
+  else if (b.id === "cta-diag") { $("cta-msg").textContent = "Comprobando…"; diagTexto = await diagnostico(); pintarCuenta(); }
   else if (b.id === "cta-clave") { try { await F.sendPasswordResetEmail(FAUTH, EMAIL); $("cta-msg").textContent = "Te enviamos un enlace a tu correo para crear una contraseña nueva."; } catch (e) { $("cta-msg").textContent = textoErrorAuth(e); } }
 });
 $("estado-sync").addEventListener("click", () => { pintarCuenta(); $("cuenta").hidden = false; });
@@ -984,47 +1051,57 @@ $("acc-ir-registro").addEventListener("click", () => modoAcceso("registro"));
 $("acc-ir-recuperar").addEventListener("click", () => modoAcceso("recuperar"));
 $("acc-ir-entrar").addEventListener("click", () => modoAcceso("entrar"));
 
-/* ---------- datos en la nube de cada usuario ---------- */
+/* ---------- catálogo global (todos lo leen) y datos personales (solo el usuario) ---------- */
 async function cargarBase() {
-  const r = await fetch("datos/base.json", { cache: "no-cache" }); if (!r.ok) throw new Error("base");
-  const b = await r.json();
+  let b = null, motivo = "";
+  try { const r = await fetch("datos/base.json", { cache: "no-cache" }); if (r.ok) b = await r.json(); else motivo = "HTTP " + r.status; } catch (e) { motivo = (e && e.message) || "sin conexión"; }
+  if (!b) {
+    try { const el = document.getElementById("base-embebida"); if (el && el.textContent.trim()) b = JSON.parse(el.textContent); } catch (e) {}
+    baseFallo = motivo || "no encontrado";
+    if (b) console.warn("datos/base.json no se pudo leer (" + baseFallo + "); se usa la copia incluida en la página.");
+  }
+  if (!b) throw new Error("base");
   Object.assign(SEMILLA, b.catalogo); Object.keys(CRON).forEach(k => delete CRON[k]); Object.assign(CRON, b.universos);
   ORDEN_T.splice(0, ORDEN_T.length, ...b.orden);
 }
 function crearDB() {
-  const nombres = { catalogo: "catalogo", cron: "universos", marcas: "marcas" };
-  return { doc: p => { const ref = F.doc(FDB, "users", UID, "data", nombres[p.split("/")[1]]); return { set: d => seguir(F.setDoc(ref, d)), delete: () => seguir(F.deleteDoc(ref)) }; } };
+  const ruta = n => ({ catalogo: ["catalogo", "principal"], cron: ["catalogo", "universos"], marcas: ["users", UID, "data", "marcas"], personal: ["users", UID, "data", "personal"] })[n];
+  return { doc: p => { const ref = F.doc(FDB, ...ruta(p.split("/")[1])); return { set: d => seguir(F.setDoc(ref, d)), delete: () => seguir(F.deleteDoc(ref)) }; } };
 }
 function suscribir() {
-  const ref = n => F.doc(FDB, "users", UID, "data", n);
-  const dato = (nombre, aplicar) => F.onSnapshot(ref(nombre), { includeMetadataChanges: true }, s => {
+  const refG = n => F.doc(FDB, "catalogo", n), refU = n => F.doc(FDB, "users", UID, "data", n);
+  const dato = (nombre, ref, aplicar) => F.onSnapshot(ref, { includeMetadataChanges: true }, s => {
     listo[nombre] = !s.metadata.fromCache || !navigator.onLine; if (!s.metadata.fromCache) srv[nombre] = true;
     nube[nombre] = s.exists();
     const d = s.exists() ? s.data() : null, j = JSON.stringify(d);
     if (j !== previo[nombre]) { previo[nombre] = j; aplicar(d); refrescar(); }
     actualizarSync(); revisarPrimeraSync();
-  }, e => { if (e && e.code === "permission-denied") aviso("Tu cuenta no tiene permiso en la base de datos. Revisa las reglas de Firestore."); });
-  desuscribir.push(dato("catalogo", d => { E.cat = d; }), dato("universos", d => { E.c = d || {}; }), dato("marcas", d => { E.m = d; }));
-  desuscribir.push(F.onSnapshot(F.collection(FDB, "users", UID, "imagenes"), snap => {
-    snap.docChanges().forEach(ch => { const id = ch.doc.id; if (ch.type === "removed") { delete IMG[id]; delete IMGT[id]; } else { const d = ch.doc.data(); IMG[id] = d.d; IMGT[id] = d.t || 0; } });
-    refrescar();
-  }, () => {}));
+  }, e => { if (e && e.code === "permission-denied") aviso("No hay permiso para leer " + nombre + ". Revisa las reglas de Firestore."); });
+  desuscribir.push(
+    dato("catalogo", refG("principal"), d => { E.cat = d; }),
+    dato("universos", refG("universos"), d => { E.c = d || {}; }),
+    dato("personal", refU("personal"), d => { E.p = d; if (!aterrizado && (srv.personal || !navigator.onLine)) { aterrizado = true; if (topIds().length) seccion = "favoritos"; } }),
+    dato("marcas", refU("marcas"), d => { E.m = d; }),
+    F.onSnapshot(F.doc(FDB, "admins", UID), s => {
+      const a = s.exists();
+      if (a !== puedeEditar) { puedeEditar = a; ASSETS = a ? crearAssets() : null; $("btn-editar").hidden = !a; if (!a) modoEdicion = false; refrescar(); }
+    }, () => {}),
+    F.onSnapshot(F.collection(FDB, "catalogo_imagenes"), snap => {
+      snap.docChanges().forEach(ch => { const id = ch.doc.id; if (ch.type === "removed") { delete IMG[id]; delete IMGT[id]; } else { const d = ch.doc.data(); IMG[id] = d.d; IMGT[id] = d.t || 0; } });
+      refrescar();
+    }, () => {}));
 }
 function limpiarEstado() {
   desuscribir.forEach(f => { try { f(); } catch (e) {} }); desuscribir = [];
-  E.cat = null; E.m = null; E.c = {}; listo = {}; srv = {}; previo = {}; nube = {}; primeraRevisada = false; UID = null; DB = null; ASSETS = null; puedeEditar = false; modoEdicion = false;
+  E.cat = null; E.m = null; E.c = {}; E.p = null; listo = {}; srv = {}; previo = {}; nube = {}; primeraRevisada = false; migradoNube = false; aterrizado = false; UID = null; DB = null; ASSETS = null; puedeEditar = false; modoEdicion = false;
   Object.keys(IMG).forEach(k => delete IMG[k]); ["btn-editar", "btn-cuenta", "estado-sync"].forEach(id => { $(id).hidden = true; });
 }
 async function iniciarSesionApp(user) {
   F = NX.fb.api; FDB = NX.fb.db; FAUTH = NX.fb.auth; UID = user.uid; EMAIL = user.email || "";
-  $("acceso").hidden = true; DB = crearDB(); puedeEditar = true;
-  ASSETS = { async upload(blob) {
-    if (Object.keys(IMG).length >= MAX_IMG) throw Object.assign(new Error("limite"), { code: "limite" });
-    const url = await ajustarPeso(blob), id = idNuevo(); guardarImagen(id, url).catch(() => aviso("No se pudo guardar la imagen en tu cuenta."));
-    return { id, url };
-  } };
-  ["btn-editar", "btn-cuenta", "estado-sync"].forEach(id => { $(id).hidden = false; });
-  try { await cargarBase(); } catch (e) { aviso("No se pudo cargar el catálogo base. Conéctate a internet al menos una vez."); }
+  $("acceso").hidden = true; DB = crearDB(); puedeEditar = false; ASSETS = null; aterrizado = false; seccion = "heroes"; equipoActivo = "todos";
+  ["btn-cuenta", "estado-sync"].forEach(id => { $(id).hidden = false; }); $("btn-editar").hidden = true;
+  try { await cargarBase(); } catch (e) { aviso("No se pudo cargar el catálogo. Conéctate a internet al menos una vez."); }
+  if (baseFallo) aviso("No se encontró datos/base.json en tu página; uso la copia incluida. Revisa 👤 Cuenta → Diagnóstico.");
   baseLista = true; aplicarFiltros(); suscribir(); actualizarSync();
 }
 Object.assign(window.NX, {
@@ -1051,8 +1128,8 @@ else {
     try { db = Store.initializeFirestore(app, { localCache: Store.persistentLocalCache({ tabManager: Store.persistentMultipleTabManager() }) }); }
     catch (e) { db = Store.getFirestore(app); }
     const { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut } = Auth;
-    const { doc, collection, onSnapshot, setDoc, deleteDoc, terminate, clearIndexedDbPersistence } = Store;
-    NX.fb = { auth, db, api: { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, doc, collection, onSnapshot, setDoc, deleteDoc, terminate, clearIndexedDbPersistence } };
+    const { doc, collection, onSnapshot, setDoc, deleteDoc, getDoc, terminate, clearIndexedDbPersistence } = Store;
+    NX.fb = { auth, db, api: { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, doc, collection, onSnapshot, setDoc, deleteDoc, getDoc, terminate, clearIndexedDbPersistence } };
     Auth.onAuthStateChanged(auth, u => NX.sesion(u));
   } catch (e) { console.error(e); NX.fallo(e); }
 }
