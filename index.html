@@ -196,6 +196,8 @@ button.miembro { cursor: pointer; }
 .est-uso { color: var(--gris); font-size: 12px; }
 .est-fila .mini { width: auto; min-width: 44px; height: 36px; border-radius: 18px; border: 1px solid var(--borde); background: transparent; color: var(--blanco); cursor: pointer; }
 #tit-eq .btn { margin-bottom: 8px; }
+.resumen { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+.resumen h3, .resumen .tits, .resumen .miembros, .resumen .ed-msg, .resumen small { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
 </style>
 </head>
 <body>
@@ -427,10 +429,10 @@ function aplicarFiltros() {
   const base = eq ? heroesDe(eq.id) : todosLosHeroes();
   lista = base.filter(p => (estatusActivo === "todos" || p.estatus === estatusActivo) && (p.nombre + " " + p.real + " " + p.tipo).toLowerCase().includes(q));
   $("contador").innerText = `${lista.length} de ${base.length} héroes`;
-  $("sede").hidden = !(eq && (eq.nota || eq.sede));
-  $("sede").innerHTML = eq ? (eq.nota ? esc(eq.nota) : (eq.sede ? `Base: <b>${esc(eq.sede)}</b>` : "")) : "";
+  $("sede").hidden = !(eq && eq.nota);
+  $("sede").innerHTML = eq && eq.nota ? esc(eq.nota) : "";
   const lg = eq ? logoDe(eq) : null; $("logo-eq").hidden = !lg; if (lg) { const im = $("logo-img"); im.classList.remove("rota"); im.dataset.ruta = lg; delete im.dataset.reint; im.src = lg; }
-  $("tit-eq").hidden = !eq; if (eq) $("tit-eq").innerHTML = `<button id="abrir-exp-eq" class="btn" data-eq="${esc(eq.id)}">📁 Expediente del equipo</button>` + bloqueTitulos(titulosEq(eq), "Películas y series del equipo", true);
+  $("tit-eq").hidden = !eq; if (eq) $("tit-eq").innerHTML = `<button id="abrir-exp-eq" class="btn" data-eq="${esc(eq.id)}">📁 Expediente del equipo</button>`;
   renderPanelEq(eq); pintarTarjetas();
 }
 function renderPanelEq(eq) {
