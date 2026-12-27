@@ -142,7 +142,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--blanco); ou
 .fila.editando input { flex: 1 1 140px; background: var(--negro); color: var(--blanco); border: 1px solid var(--borde); border-radius: 8px; padding: 8px; font-size: 16px; min-width: 0; }
 .fila.editando select { background: var(--negro); color: var(--blanco); border: 1px solid var(--borde); border-radius: 8px; padding: 8px; font-size: 14px; }
 .logo-eq { display: flex; justify-content: center; margin: 0 16px 14px; }
-.logo-eq img { max-height: 76px; max-width: 80%; object-fit: contain; }
+.logo-eq img { max-height: 96px; max-width: 88%; width: auto; height: auto; object-fit: contain; }
 .qm { font-family: var(--titulo); font-size: 84px; line-height: 1; color: rgba(255,255,255,.38); }
 .exp-av .qm { font-size: 56px; }
 .btn-file { position: relative; overflow: hidden; display: inline-flex; align-items: center; background: var(--ac); color: var(--tinta); border-radius: 8px; padding: 10px 14px; font-weight: 600; min-height: 44px; font-size: 14px; cursor: pointer; margin: 0 !important; }
@@ -198,6 +198,9 @@ button.miembro { cursor: pointer; }
 #tit-eq .btn { margin-bottom: 8px; }
 .resumen { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
 .resumen h3, .resumen .tits, .resumen .miembros, .resumen .ed-msg, .resumen small { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.logo-banner { display: flex; justify-content: center; margin: 6px 0 14px; }
+.logo-banner img { max-width: 100%; max-height: 120px; width: auto; height: auto; object-fit: contain; font-size: 0; color: transparent; }
+.dlg-img { display: block; max-width: 100%; max-height: 170px; margin: 0 auto 12px; object-fit: contain; background: #0b0b0c; border: 1px dashed var(--borde); padding: 8px; }
 </style>
 </head>
 <body>
@@ -282,7 +285,7 @@ button.miembro { cursor: pointer; }
 <div class="velo" id="estados" hidden style="z-index:26"><div class="expediente" role="dialog" aria-modal="true" aria-label="Administrar estatus"><div class="exp-cab"><div><strong>Estatus</strong><small>Agrega, edita o quita opciones</small></div><button class="cerrar" id="estados-x" aria-label="Cerrar">✕</button></div><div class="exp-cuerpo" id="estados-cuerpo"></div></div></div>
 <div class="velo" id="velo-eq" hidden style="z-index:24"><div class="expediente" role="dialog" aria-modal="true" aria-label="Expediente de equipo"><div class="exp-cab"><div><strong>S.H.I.E.L.D.</strong><small>Expediente de equipo</small></div><button class="cerrar" id="eq-x" aria-label="Cerrar">✕</button></div><div class="exp-cuerpo" id="eq-cuerpo"></div></div></div>
 <div class="velo" id="cuenta" hidden style="z-index:30"><div class="expediente" role="dialog" aria-modal="true" aria-label="Cuenta"><div class="exp-cab"><div><strong>Tu cuenta</strong><small>Sincronización y copias de seguridad</small></div><button class="cerrar" id="cuenta-x" aria-label="Cerrar">✕</button></div><div class="exp-cuerpo" id="cuenta-cuerpo"></div></div></div>
-<div class="velo" id="dialogo" hidden style="z-index:90"><div class="expediente" role="alertdialog" aria-modal="true"><div class="exp-cab"><div><strong id="dlg-titulo"></strong></div></div><div class="exp-cuerpo"><p id="dlg-texto" class="dlg-texto"></p><div class="ed-acc" id="dlg-botones"></div></div></div></div>
+<div class="velo" id="dialogo" hidden style="z-index:90"><div class="expediente" role="alertdialog" aria-modal="true"><div class="exp-cab"><div><strong id="dlg-titulo"></strong></div></div><div class="exp-cuerpo"><img id="dlg-img" class="dlg-img" alt="Vista previa" hidden><p id="dlg-texto" class="dlg-texto"></p><div class="ed-acc" id="dlg-botones"></div></div></div></div>
 <div id="aviso" class="aviso" role="status" hidden style="z-index:100"></div>
 <div class="velo" id="recorte" hidden>
   <div class="expediente" role="dialog" aria-modal="true" aria-label="Recortar foto">
@@ -431,13 +434,13 @@ function aplicarFiltros() {
   $("contador").innerText = `${lista.length} de ${base.length} héroes`;
   $("sede").hidden = !(eq && eq.nota);
   $("sede").innerHTML = eq && eq.nota ? esc(eq.nota) : "";
-  const lg = eq ? logoDe(eq) : null; $("logo-eq").hidden = !lg; if (lg) { const im = $("logo-img"); im.classList.remove("rota"); im.dataset.ruta = lg; delete im.dataset.reint; im.src = lg; }
+  const lg = eq ? logoDe(eq) : null; $("logo-eq").hidden = !lg; if (lg) { const im = $("logo-img"); im.classList.remove("rota"); im.dataset.ruta = lg; delete im.dataset.reint; im.src = lg; im.style.maxHeight = Math.round(96 * ((eq.logoEscala || 100) / 100)) + "px"; }
   $("tit-eq").hidden = !eq; if (eq) $("tit-eq").innerHTML = `<button id="abrir-exp-eq" class="btn" data-eq="${esc(eq.id)}">📁 Expediente del equipo</button>`;
   renderPanelEq(eq); pintarTarjetas();
 }
 function renderPanelEq(eq) {
   const p = $("panel-eq");
-  if (!editando()) { p.hidden = true; return; }
+  if (!editando()) { p.hidden = true; p.innerHTML = ""; return; }
   p.hidden = false;
   const reset = `<div class="fila-in"><button id="est-admin" class="btn sec">⚙️ Administrar estatus</button></div><div class="fila-in"><button id="rc" class="btn peligro">${pendBorrar === "rc" ? "¿Seguro? Se pierden todos los cambios de héroes y equipos" : "↩️ Restablecer héroes y equipos originales"}</button></div>`;
   if (!eq) { p.innerHTML = '<div class="fila-in"><button id="h-add" class="btn">➕ Agregar héroe</button></div><p class="ed-msg">Elige un equipo arriba para editar su nombre, color, sede y miembros.</p>' + reset; return; }
@@ -446,7 +449,8 @@ function renderPanelEq(eq) {
     <label>Nota (aparece bajo el menú)</label><input id="eq-nota" value="${esc(eq.nota || "")}">
     <label>Películas y series del equipo (una por línea; ~ = por estrenar)</label><textarea id="eq-tit" rows="4">${esc(titulosEq(eq).join("\n"))}</textarea>
     <div class="fila-in"><label class="chk">Color <input type="color" id="eq-color" value="${esc(eq.color[0])}"></label><label class="chk"><input type="checkbox" id="eq-pest"${eq.pestana !== false ? " checked" : ""}> Mostrar como pestaña</label></div>
-    <div class="fila-in">${ASSETS ? '<label class="btn-file sec">🖼️ Subir logo<input type="file" accept="image/*" id="logo-file"></label>' : ""}${logoDe(eq) ? '<button id="logo-quitar" class="btn sec">Quitar logo</button>' : ""}</div>
+    <div class="fila-in">${ASSETS ? '<label class="btn-file sec">🖼️ Subir logo<input type="file" accept="image/*" id="logo-file"></label>' : ""}${logoDe(eq) ? '<button id="logo-ajustar" class="btn sec">🪄 Ajustar logo</button><button id="logo-quitar" class="btn sec">Quitar logo</button>' : ""}</div>
+    ${logoDe(eq) ? `<label for="eq-esc">Tamaño del logo en pantalla</label><input type="range" id="eq-esc" min="50" max="160" step="5" value="${eq.logoEscala || 100}">` : ""}
     <p class="ed-msg">Si el selector no se abre, mándame el logo por el chat y yo lo subo.</p>
     <div class="fila-in"><button id="eq-guardar" class="btn">Guardar equipo</button><button id="eq-izq" class="btn sec" aria-label="Mover pestaña a la izquierda">◀</button><button id="eq-der" class="btn sec" aria-label="Mover pestaña a la derecha">▶</button><button id="h-add" class="btn">➕ Héroe</button></div>
     <div class="fila-in"><button id="eq-del" class="btn peligro">${pendBorrar === "eq" ? "¿Seguro? Los miembros pasan a Sin equipo" : "🗑️ Eliminar equipo"}</button><button id="eq-delm" class="btn peligro">${pendBorrar === "eqm" ? "¿Seguro? También se borran los miembros" : "🗑️ Eliminar equipo y miembros"}</button></div>` + reset;
@@ -465,6 +469,7 @@ function nuevoHeroe() {
   }, false);
   const p = buscar(id); if (p) { abierto = null; pintarExp(p); $("velo").hidden = false; document.body.classList.add("bloqueado"); }
 }
+$("panel-eq").addEventListener("input", ev => { if (ev.target.id === "eq-esc") $("logo-img").style.maxHeight = Math.round(96 * ev.target.value / 100) + "px"; });
 $("panel-eq").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
   if (b.id === "top-add") { const v = $("top-sel").value; if (v) mutarTop(p => { if (!p.top5.includes(v)) p.top5.push(v); }); return; }
@@ -473,10 +478,11 @@ $("panel-eq").addEventListener("click", ev => {
   if (id === "h-add") nuevoHeroe();
   else if (id === "est-admin") abrirEstados();
   else if (id === "rc") { if (dosToques("rc")) { E.cat = null; borrarDoc("catalogo"); equipoActivo = "todos"; refrescar(); aviso("Héroes y equipos restablecidos"); } }
+  else if (id === "logo-ajustar") ajustarLogoEquipo(eq);
   else if (id === "logo-quitar") mutar(c => { const e = eqDe(c, eq); if (e) e.logo = ""; });
   else if (id === "eq-guardar") {
     const col = $("eq-color").value;
-    mutar(c => { const e = eqDe(c, eq); if (!e) return; e.nombre = $("eq-nombre").value.trim() || e.nombre; e.sede = $("eq-sede").value.trim(); e.nota = $("eq-nota").value.trim(); e.tit = $("eq-tit").value.split("\n").map(x => x.trim()).filter(Boolean); if (col.toLowerCase() !== e.color[0].toLowerCase()) e.color = derivar(col); if ($("eq-pest").checked) delete e.pestana; else e.pestana = false; });
+    mutar(c => { const e = eqDe(c, eq); if (!e) return; e.nombre = $("eq-nombre").value.trim() || e.nombre; e.sede = $("eq-sede").value.trim(); e.nota = $("eq-nota").value.trim(); e.tit = $("eq-tit").value.split("\n").map(x => x.trim()).filter(Boolean); { const ke = $("eq-esc") ? +$("eq-esc").value : 100; if (ke && ke !== 100) e.logoEscala = ke; else delete e.logoEscala; } if (col.toLowerCase() !== e.color[0].toLowerCase()) e.color = derivar(col); if ($("eq-pest").checked) delete e.pestana; else e.pestana = false; });
   } else if (id === "eq-izq" || id === "eq-der") {
     const d = id === "eq-izq" ? -1 : 1;
     mutar(c => { const vis = c.equipos.filter(e => e.pestana !== false), i = vis.findIndex(e => e.id === eq), o = vis[i + d]; if (!o) return; const x = c.equipos.findIndex(e => e.id === eq), y = c.equipos.findIndex(e => e.id === o.id); [c.equipos[x], c.equipos[y]] = [c.equipos[y], c.equipos[x]]; }, false);
@@ -857,7 +863,7 @@ function pintarExpEquipo() {
   const c = C(), e = eqDe(c, expEq); if (!e) { cerrarExpEquipo(); return; }
   const lg = logoDe(e), mi = miembrosDe(e), fila = (k, v) => `<dt>${k}</dt><dd>${v ? esc(v) : "—"}</dd>`;
   $("eq-cuerpo").innerHTML = `<div class="sello">CONFIDENCIAL</div>
-    <div class="exp-top"><div class="exp-av logo">${lg ? `<img src="${esc(lg)}" alt="${esc(e.nombre)}" data-ruta="${esc(lg)}" onerror="imgFallo(this)">` : '<span class="qm">?</span>'}</div><div><h2 class="exp-nombre">${esc(e.nombre)}</h2><div class="muted">Expediente de equipo</div></div></div>
+    ${lg ? `<div class="logo-banner"><img src="${esc(lg)}" alt="${esc(e.nombre)}" data-ruta="${esc(lg)}" onerror="imgFallo(this)" style="max-height:${Math.round(120 * ((e.logoEscala || 100) / 100))}px"></div>` : ""}<div class="exp-top"><div><h2 class="exp-nombre">${esc(e.nombre)}</h2><div class="muted">Expediente de equipo</div></div></div>
     <dl class="datos ancho">${fila("Clasificación", e.clasificacion)}<dt>Estatus</dt><dd>${e.estatus ? esc(emj(e.estatus)) + " " + esc(etq(e.estatus)) : "—"}</dd>${fila("Líder", e.lider)}${fila("Fundador", e.fundador)}${fila("Base", e.sede)}${fila("Universo de origen", e.universo)}${fila("Último acontecimiento", e.ultimo)}</dl>
     <div class="resumen"><h3>Resumen</h3>${e.resumen ? esc(e.resumen) : "Aún no hay un resumen para este equipo."}</div>
     <div class="resumen"><h3>Integrantes (${mi.length})</h3>${mi.length ? `<ul class="miembros">${mi.map(m => `<li>${m.id ? `<button class="miembro" data-h="${esc(m.id)}">` : '<div class="miembro">'}<span class="mi-n">${esc(m.n)}${m.r ? ` <small>/ ${esc(m.r)}</small>` : ""}</span><span class="chip-est">${esc(emj(m.e))} ${esc(etq(m.e))}</span>${m.id ? "</button>" : "</div>"}</li>`).join("")}</ul>` : '<p class="ed-msg">Todavía no hay integrantes.</p>'}</div>
@@ -905,6 +911,47 @@ $("eq-cuerpo").addEventListener("click", ev => {
     const n = $("ee-libre-n").value.trim(); if (n) mutar(c => { const q = eqDe(c, id); q.extras = (q.extras || []).concat({ n, e: $("ee-libre-e").value }); }, false);
   }
 });
+
+/* ================= Logos: ajuste automático ================= */
+function procesarLogoRGBA(d, w, h) {
+  let semi = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) semi++;
+  if (semi < 0.02 * w * h) {
+    const pt = (x, y) => { const i = (y * w + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+    const mx = w >> 1, my = h >> 1, esq = [pt(0, 0), pt(w - 1, 0), pt(0, h - 1), pt(w - 1, h - 1), pt(mx, 0), pt(mx, h - 1), pt(0, my), pt(w - 1, my)];
+    const m = [0, 1, 2].map(k => esq.reduce((a, c) => a + c[k], 0) / esq.length), dist = c => Math.hypot(c[0] - m[0], c[1] - m[1], c[2] - m[2]);
+    if (esq.every(c => dist(c) < 30)) {
+      for (let i = 0; i < d.length; i += 4) {
+        const dd = Math.hypot(d[i] - m[0], d[i + 1] - m[1], d[i + 2] - m[2]), a = Math.min(1, Math.max(0, (dd - 18) / 60));
+        if (a > 0 && a < 1) for (let k = 0; k < 3; k++) d[i + k] = Math.max(0, Math.min(255, Math.round((d[i + k] - (1 - a) * m[k]) / a)));
+        d[i + 3] = Math.round(a * 255);
+      }
+    }
+  }
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return null;
+  const px = Math.round(0.02 * (x1 - x0 + 1)), py = Math.round(0.02 * (y1 - y0 + 1));
+  x0 = Math.max(0, x0 - px); y0 = Math.max(0, y0 - py); x1 = Math.min(w - 1, x1 + px); y1 = Math.min(h - 1, y1 + py);
+  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+async function ajustarLogoEquipo(id) {
+  if (!puedeEditar || !ASSETS) return;
+  const e = eqDe(C(), id), url = e && logoDe(e); if (!url) { aviso("Este equipo no tiene logo."); return; }
+  try {
+    const im = await cargarImg(url), c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const ctx = c.getContext("2d"); ctx.drawImage(im, 0, 0);
+    const datos = ctx.getImageData(0, 0, c.width, c.height), r = procesarLogoRGBA(datos.data, c.width, c.height);
+    if (!r) { aviso("No encontré el logo dentro de la imagen."); return; }
+    ctx.putImageData(datos, 0, 0);
+    const k = Math.min(1, 420 / Math.max(r.w, r.h)), o = document.createElement("canvas"); o.width = Math.max(1, Math.round(r.w * k)); o.height = Math.max(1, Math.round(r.h * k));
+    o.getContext("2d").drawImage(c, r.x, r.y, r.w, r.h, 0, 0, o.width, o.height);
+    const blob = await new Promise(res => o.toBlob(res, "image/webp", 0.9)), previa = o.toDataURL("image/webp", 0.9);
+    const dec = await preguntar({ titulo: "Logo ajustado", texto: "Así quedaría el logo sin márgenes y, si tenía un fondo liso, sin fondo. ¿Quieres usarlo? Si no te convence, cancela y no cambia nada.", imagen: previa,
+      botones: [{ t: "Usar este logo", v: "si", p: true }, { t: "Cancelar", v: "no" }] });
+    if (dec !== "si") return;
+    const up = await ASSETS.upload(blob); mutar(cat => { const q = eqDe(cat, id); if (q) q.logo = up.id; });
+  } catch (err) { aviso(textoErrorImagen(err)); }
+}
 
 /* ================= Cuentas, catálogo global y datos personales ================= */
 const MAX_IMG = 60, MAX_URL = 84000;
@@ -983,9 +1030,9 @@ const crearAssets = () => ({ async upload(blob) {
 } });
 
 /* ---------- diálogos ---------- */
-function preguntar({ titulo, texto, botones }) {
+function preguntar({ titulo, texto, botones, imagen }) {
   return new Promise(res => {
-    $("dlg-titulo").textContent = titulo; $("dlg-texto").textContent = texto;
+    $("dlg-titulo").textContent = titulo; $("dlg-texto").textContent = texto; { const di = $("dlg-img"); if (imagen) { di.src = imagen; di.hidden = false; } else di.hidden = true; }
     $("dlg-botones").innerHTML = botones.map((b, i) => `<button data-i="${i}" class="btn${b.peligro ? " peligro" : (b.p ? "" : " sec")}">${esc(b.t)}</button>`).join("");
     resolverDlg = i => { resolverDlg = null; $("dialogo").hidden = true; res(botones[i].v); };
     $("dialogo").hidden = false;
