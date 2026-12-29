@@ -249,6 +249,28 @@ button.miembro { cursor: pointer; }
 .pildora-equipo { font-size: 16px; letter-spacing: .3px; } .rank { font-size: 40px; } .nombre { font-size: 17px; letter-spacing: .3px; }
 .exp-cab strong { font-size: 18px; letter-spacing: .5px; } .exp-nombre { font-size: 26px; letter-spacing: .3px; } .sello { font-size: 14px; letter-spacing: 1.5px; }
 .resumen h3, .editor h3 { font-size: 16px; letter-spacing: .5px; } .num { font-size: 17px; } .sub { font-size: 18px; letter-spacing: .5px; } .qm { font-size: 64px; } .acceso h2 { font-size: 26px; letter-spacing: .5px; }
+/* ===== Ajustes tras la prueba en móvil ===== */
+.cabecera { flex-wrap: nowrap; padding: 10px 12px; }
+.cab-marca { flex: 1 1 auto; min-width: 0; }
+.cab-marca > div { min-width: 0; }
+.cab-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cab-acc { flex: none; flex-wrap: nowrap; gap: 6px; }
+.cab-acc .btn-editar, .cab-acc .chip-sync { position: relative; width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 8px; }
+.cab-acc .ico { width: 20px; height: 20px; }
+.etq, .cuenta-nom { display: none; }
+.sync-n { position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--activo); color: #04131c; font-size: 10px; font-weight: 700; line-height: 17px; text-align: center; }
+.chip-sync.off .sync-n { background: var(--off); }
+.btn-editar.activo { border-color: var(--ok); color: var(--ok); }
+.titulo-app { white-space: nowrap; }
+@media (max-width: 380px) { .titulo-app { font-size: 22px; } .marca-ico { width: 26px; height: 26px; } .cab-marca { gap: 8px; } }
+.avatar .rank { top: auto; right: auto; left: 8px; bottom: 8px; font-size: 26px; line-height: 1; padding: 5px 9px 3px; border-radius: 6px; background: rgba(13, 14, 19, .78); border: 1px solid var(--oro); color: var(--oro); text-shadow: none; }
+@media (min-width: 768px) {
+  .cabecera { flex-wrap: wrap; padding: 12px 24px; }
+  .cab-acc .btn-editar, .cab-acc .chip-sync { width: auto; height: auto; padding: 7px 11px; border-radius: 6px; }
+  .cab-acc .ico { width: 1.15em; height: 1.15em; }
+  .etq, .cuenta-nom { display: inline; }
+  .sync-n { display: none; }
+}
 </style>
 </head>
 <body>
@@ -266,8 +288,8 @@ button.miembro { cursor: pointer; }
 </defs></svg>
 
 <header class="cabecera">
-  <div class="cab-marca"><svg class="ico marca-ico" aria-hidden="true"><use href="#i-shield"/></svg><div><h1 class="titulo-app">NEXUS-L</h1><div class="cab-sub">S.H.I.E.L.D. · ARCHIVO CONFIDENCIAL<span class="solo-ancho"> MULTIVERSO</span></div></div></div>
-  <div class="cab-acc"><button id="btn-editar" class="btn-editar" hidden><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg> Editar catálogo</button><button id="estado-sync" class="chip-sync pend" hidden aria-live="polite"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span>Sincronizando…</span></button><button id="btn-cuenta" class="chip-sync cuenta" hidden aria-label="Cuenta"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="cuenta-nom">Cuenta</span></button></div>
+  <div class="cab-marca"><svg class="ico marca-ico" aria-hidden="true"><use href="#i-shield"/></svg><div><h1 class="titulo-app">NEXUS-L</h1><div class="cab-sub">S.H.I.E.L.D.<span class="solo-ancho"> · ARCHIVO CONFIDENCIAL MULTIVERSO</span></div></div></div>
+  <div class="cab-acc"><button id="btn-editar" class="btn-editar" hidden title="Editar catálogo" aria-label="Editar catálogo"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg><span class="etq"> Editar catálogo</span></button><button id="estado-sync" class="chip-sync pend" hidden aria-live="polite" title="Sincronizando…" aria-label="Sincronizando…"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span class="etq">Sincronizando…</span></button><button id="btn-cuenta" class="chip-sync cuenta" hidden title="Cuenta" aria-label="Cuenta"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="cuenta-nom">Cuenta</span></button></div>
 </header>
 <nav class="menu" id="menu" aria-label="Secciones">
   <button data-s="favoritos" class="activa"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span><span class="l-corto">Favoritos</span><span class="l-largo">Mis favoritos</span></span></button>
@@ -479,8 +501,7 @@ function pintarTarjetas() {
   const mov = (editando() && seccion === "heroes" && equipoActivo !== "todos") || (seccion === "favoritos" && !!UID);
   $("grid").innerHTML = lista.map((p, i) => `<div class="celda"><button class="tarjeta" data-i="${i}" aria-label="Abrir expediente de ${esc(p.nombre)}">
       <div class="badge">${esc(emj(p.estatus))} ${esc(etq(p.estatus))}</div>
-      <div class="avatar">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-ruta="${esc(p.foto)}" onerror="imgFallo(this)">` : '<span class="qm">?</span>'}</div>
-      ${p.rank ? `<div class="rank">#${p.rank}</div>` : ""}
+      <div class="avatar">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-ruta="${esc(p.foto)}" onerror="imgFallo(this)">` : '<span class="qm">?</span>'}${p.rank ? `<div class="rank">#${p.rank}</div>` : ""}</div>
       <div class="info"><div class="nombre">${esc(p.nombre)}</div><div class="real">${esc(p.real)}</div><span class="tipo">${esc(p.tipo)}</span>${nTit(p.tit) ? ` <span class="cuenta">🎞️ ${nTit(p.tit)}</span>` : ""}${p.conf === false ? '<div class="sinconf">⚠️ Sin confirmar</div>' : ""}</div>
     </button>${mov ? `<div class="mov"><button data-mv="-1" data-i="${i}" aria-label="Mover antes">◀</button><button data-mv="1" data-i="${i}" aria-label="Mover después">▶</button>${seccion === "favoritos" ? `<button data-qt="${i}" aria-label="Quitar de favoritos">✖</button>` : ""}</div>` : ""}${UID ? favBtn(p) : ""}</div>`).join("");
 }
@@ -848,7 +869,7 @@ $("rec-ok").addEventListener("click", async () => {
 /* ---------- menús, edición y arranque ---------- */
 $("btn-editar").addEventListener("click", () => {
   modoEdicion = !modoEdicion; pendBorrar = ""; editItem = -1;
-  $("btn-editar").innerHTML = modoEdicion ? ico("check") + " Listo" : ico("edit") + " Editar catálogo"; refrescar();
+  $("btn-editar").innerHTML = modoEdicion ? ico("check") + '<span class="etq"> Listo</span>' : ico("edit") + '<span class="etq"> Editar catálogo</span>'; $("btn-editar").title = modoEdicion ? "Terminar edición" : "Editar catálogo"; $("btn-editar").setAttribute("aria-label", $("btn-editar").title); $("btn-editar").classList.toggle("activo", modoEdicion); refrescar();
 });
 $("menu").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
@@ -1230,7 +1251,7 @@ function estadoSync() {
   return { clase: "ok", ic: "cloud-check", txt: "Sincronizado" };
 }
 function actualizarSync() {
-  const e = estadoSync(), b = $("estado-sync"); b.innerHTML = ico(e.ic) + "<span>" + esc(e.txt) + "</span>"; b.className = "chip-sync " + e.clase;
+  const e = estadoSync(), b = $("estado-sync"); b.innerHTML = ico(e.ic) + `<span class="etq">${esc(e.txt)}</span>` + (pend ? `<span class="sync-n">${pend}</span>` : ""); b.className = "chip-sync " + e.clase; b.title = e.txt; b.setAttribute("aria-label", e.txt);
   if (!$("cuenta").hidden) pintarCuenta();
 }
 function seguir(prom) {
@@ -1359,8 +1380,8 @@ function limpiarEstado() {
 async function iniciarSesionApp(user) {
   F = NX.fb.api; FDB = NX.fb.db; FAUTH = NX.fb.auth; UID = user.uid; EMAIL = user.email || "";
   $("acceso").hidden = true; DB = crearDB(); puedeEditar = false; ASSETS = null; aterrizado = false; seccion = "heroes"; equipoActivo = "todos";
-  ["btn-cuenta", "estado-sync"].forEach(id => { $(id).hidden = false; }); $("btn-editar").hidden = true;
-  $("btn-cuenta").innerHTML = ico("user") + `<span class="cuenta-nom">@${esc(EMAIL.split("@")[0].slice(0, 16) || "cuenta")}</span>`;
+  ["btn-cuenta", "estado-sync"].forEach(id => { $(id).hidden = false; }); $("btn-editar").hidden = true; $("btn-editar").innerHTML = ico("edit") + '<span class="etq"> Editar catálogo</span>'; $("btn-editar").classList.remove("activo");
+  $("btn-cuenta").innerHTML = ico("user") + `<span class="cuenta-nom">@${esc(EMAIL.split("@")[0].slice(0, 16) || "cuenta")}</span>`; $("btn-cuenta").title = "Cuenta: " + EMAIL;
   try { await cargarBase(); } catch (e) { aviso("No se pudo cargar el catálogo. Conéctate a internet al menos una vez."); }
   if (baseFallo) aviso("No se encontró datos/base.json en tu página; uso la copia incluida. Revisa 👤 Cuenta → Diagnóstico.");
   baseLista = true; aplicarFiltros(); suscribir(); actualizarSync();
