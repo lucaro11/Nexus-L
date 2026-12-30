@@ -271,6 +271,56 @@ button.miembro { cursor: pointer; }
   .etq, .cuenta-nom { display: inline; }
   .sync-n { display: none; }
 }
+/* ===== Paso 3: Héroes y equipos (móvil y computador) + correcciones ===== */
+.btn-editar { top: auto; right: auto; }
+.herramientas[hidden], .fila-estatus[hidden], .btn-filtrar[hidden], .contador-items[hidden] { display: none !important; }
+@media (min-width: 768px) { .menu { padding: 0; } .menu button { flex: 1 1 0; justify-content: center; } }
+.contenedor-equipos { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding: 0 16px 6px; margin: 14px 0; }
+.pildora-equipo { flex: none; clip-path: none; border-radius: 4px; border: 1px solid var(--borde); border-bottom: 2px solid var(--c); background: var(--carbon); color: var(--blanco); font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; padding: 10px 14px 9px; }
+.pildora-equipo.activa { background: var(--c); border-color: var(--c); color: var(--t); }
+.herramientas { margin: 0 16px 14px; background: var(--sup-bajo); border: 1px solid var(--borde); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.fila-busca { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.campo-busca { position: relative; display: block; flex: 1 1 180px; min-width: 0; }
+.campo-busca .ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--gris); pointer-events: none; }
+.herramientas .barra-busqueda { margin: 0; width: 100%; background: var(--carbon); color: var(--blanco); border-radius: 6px; padding: 11px 12px 11px 40px; font-size: 16px; }
+.btn-filtrar { display: inline-flex; align-items: center; gap: 6px; flex: none; max-width: 60%; background: var(--carbon); border: 1px solid var(--borde); color: var(--blanco); border-radius: 6px; padding: 11px 12px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; cursor: pointer; }
+.btn-filtrar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn-filtrar.activo { border-color: var(--txt-rojo); color: var(--txt-rojo); }
+.herramientas .contador-items { margin: 0; flex: 0 0 100%; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--gris); font-variant-numeric: tabular-nums; }
+.fila-estatus { display: none; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--borde); }
+.fila-estatus.abierto { display: flex; }
+.et-estatus { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .5px; color: var(--gris); }
+.herramientas .contenedor-filtros { padding: 0; margin: 0; overflow: visible; flex-wrap: wrap; gap: 6px; }
+.pildora-filtro { background: var(--carbon); border: 1px solid var(--borde); color: var(--blanco); font-size: 13px; padding: 6px 12px; }
+.pildora-filtro.activa { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
+.grid-personajes { gap: 12px; }
+.tarjeta { clip-path: none; border: 1px solid var(--borde); border-top: 2px solid var(--tc, var(--ac)); border-radius: 6px; }
+.badge { top: 8px; left: 8px; background: rgba(13, 14, 19, .9); border: 1px solid var(--borde); border-radius: 999px; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 3px 9px; }
+.fav-btn { background: rgba(13, 14, 19, .9); border: 1px solid var(--borde); color: var(--oro); }
+.fav-btn.on { background: var(--oro); color: #111; border-color: var(--oro); }
+.nombre { text-transform: uppercase; font-size: 17px; letter-spacing: .4px; line-height: 1.15; }
+.real { margin: 3px 0 10px; }
+.fila-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.tipo, .cuenta { font-family: var(--mono); font-size: 11px; font-weight: 600; border-radius: 4px; padding: 4px 7px; }
+.tipo { background: var(--sup-alto); color: #d3d6dc; }
+.cuenta { margin: 0; display: inline-flex; align-items: center; gap: 4px; background: var(--sup-bajo); border: 1px solid var(--borde); }
+.cuenta .ico { width: 13px; height: 13px; }
+.sin-retrato { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 10px; text-align: center; color: var(--gris); }
+.sin-retrato .ico { width: 38px; height: 38px; opacity: .7; stroke-width: 1.4; }
+.sin-retrato span { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .8px; }
+@media (hover: hover) { .tarjeta:hover { border-color: var(--sup-maximo); border-top-color: var(--tc, var(--ac)); } }
+@media (min-width: 600px) { .grid-personajes { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .grid-personajes { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 768px) {
+  .contenedor-equipos { flex-wrap: wrap; overflow: visible; padding: 0 24px; gap: 8px; margin: 20px 0 16px; }
+  .pildora-equipo { font-size: 13px; padding: 10px 18px 9px; }
+  .herramientas { margin: 0 24px 18px; padding: 14px; gap: 12px; }
+  .btn-filtrar { display: none; }
+  .fila-estatus { display: flex; }
+  .campo-busca { flex: 1 1 320px; }
+  .herramientas .contador-items { flex: 0 0 auto; background: var(--carbon); border: 1px solid var(--borde); border-radius: 6px; padding: 10px 12px; }
+  .grid-personajes { gap: 16px; padding: 0 24px; }
+}
 </style>
 </head>
 <body>
@@ -285,6 +335,10 @@ button.miembro { cursor: pointer; }
 <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M22.61 16.95A5 5 0 0 0 18 10h-1.26a8 8 0 0 0-7.05-6M5 5a8 8 0 0 0 4 15h9a5 5 0 0 0 1.7-.3"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
 </defs></svg>
 
 <header class="cabecera">
@@ -310,19 +364,14 @@ button.miembro { cursor: pointer; }
 <p class="sede" id="sede" hidden></p>
 <div id="tit-eq" hidden></div>
 
-<input type="text" id="buscador" class="barra-busqueda" placeholder="Buscar por personaje, nombre o tipo..." aria-label="Buscar personaje">
-
-<div class="contenedor-filtros" id="filtros">
-  <button class="pildora-filtro activa" data-es="todos">Todas</button>
-  <button class="pildora-filtro" data-es="🛡️">🛡️ Activos</button>
-  <button class="pildora-filtro" data-es="🪦">🪦 Fallecidos</button>
-  <button class="pildora-filtro" data-es="🏡">🏡 Retirados</button>
-  <button class="pildora-filtro" data-es="🌌">🌌 Cosmos</button>
-  <button class="pildora-filtro" data-es="🔴">🔴 Recuperación</button>
-  <button class="pildora-filtro" data-es="❓">❓ Desconocido</button>
-</div>
-
-<div class="contador-items" id="contador"></div>
+<section class="herramientas" id="herramientas" aria-label="Búsqueda y filtros">
+  <div class="fila-busca">
+    <label class="campo-busca"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input type="text" id="buscador" class="barra-busqueda" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar héroe…" aria-label="Buscar personaje"></label>
+    <button type="button" id="btn-filtrar" class="btn-filtrar" aria-expanded="false" aria-controls="fila-estatus"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg><span>Filtrar</span></button>
+    <div class="contador-items" id="contador"></div>
+  </div>
+  <div class="fila-estatus" id="fila-estatus"><span class="et-estatus">ESTATUS:</span><div class="contenedor-filtros" id="filtros"></div></div>
+</section>
 <div id="panel-eq" class="panel" hidden></div>
 <h2 class="sub" id="tit-top" hidden>Mis 5 héroes favoritos</h2>
 <div class="grid-personajes" id="grid"></div>
@@ -461,7 +510,7 @@ function derivar(hex) {
 function mostrar() {
   const h = seccion === "heroes", u = seccion === "universos", f = seccion === "favoritos";
   $("equipos").hidden = !h; $("filtros").hidden = !h; $("contador").hidden = !h;
-  $("buscador").hidden = f; $("grid").hidden = u; $("tit-top").hidden = !f;
+  $("herramientas").hidden = f; $("fila-estatus").hidden = !h; $("btn-filtrar").hidden = !h; $("buscador").hidden = f; $("grid").hidden = u; $("tit-top").hidden = !f;
   $("cron").hidden = !u; $("favs").hidden = !f; $("logo-eq").hidden = true; $("tit-eq").hidden = true; if (u) $("panel-eq").hidden = true;
   document.querySelectorAll("#menu button").forEach(b => b.classList.toggle("activa", b.dataset.s === seccion));
 }
@@ -470,6 +519,7 @@ function construirPills() {
   $("equipos").innerHTML = `<button class="pildora-equipo${equipoActivo === "todos" ? " activa" : ""}" style="--c:#ec1d24;--t:#fff" data-eq="todos">Todos</button>` +
     c.equipos.filter(e => e.pestana !== false).map(e => `<button class="pildora-equipo${equipoActivo === e.id ? " activa" : ""}" style="--c:${esc(e.color[0])};--t:${esc(e.color[2])}" data-eq="${esc(e.id)}">${esc(e.nombre)}</button>`).join("") +
     (editando() ? '<input id="neq-nombre" class="nt" placeholder="Nuevo equipo" aria-label="Nombre del nuevo equipo"><button class="pildora-equipo" id="neq-ok" style="--c:#8a8d94;--t:#111">➕ Equipo</button>' : "");
+  { const a = $("equipos").querySelector(".activa"); if (a) $("equipos").scrollLeft = Math.max(0, a.offsetLeft - ($("equipos").clientWidth - a.offsetWidth) / 2); }
 }
 
 /* ---------- guardado ---------- */
@@ -496,13 +546,14 @@ function mutar(fn, msg) {
 function dosToques(clave) { if (pendBorrar === clave) { pendBorrar = ""; return true; } pendBorrar = clave; refrescar(); return false; }
 
 /* ---------- Héroes ---------- */
+const colorEq = id => { const e = id ? eqDe(C(), id) : null; return e && e.color && e.color[0] ? e.color[0] : "#DC2626"; };
 function pintarTarjetas() {
   if (!lista.length) { $("grid").innerHTML = seccion === "favoritos" ? '<div class="vacio">Todavía no tienes héroes favoritos. Toca ☆ en cualquier héroe de «Héroes y equipos», o elige uno en la lista de abajo.</div>' : '<div class="vacio">No hay personajes con ese filtro. Prueba otra búsqueda o estatus.</div>'; return; }
   const mov = (editando() && seccion === "heroes" && equipoActivo !== "todos") || (seccion === "favoritos" && !!UID);
-  $("grid").innerHTML = lista.map((p, i) => `<div class="celda"><button class="tarjeta" data-i="${i}" aria-label="Abrir expediente de ${esc(p.nombre)}">
+  $("grid").innerHTML = lista.map((p, i) => `<div class="celda"><button class="tarjeta" data-i="${i}" style="--tc:${esc(colorEq(p.eq))}" aria-label="Abrir expediente de ${esc(p.nombre)}">
       <div class="badge">${esc(emj(p.estatus))} ${esc(etq(p.estatus))}</div>
-      <div class="avatar">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-ruta="${esc(p.foto)}" onerror="imgFallo(this)">` : '<span class="qm">?</span>'}${p.rank ? `<div class="rank">#${p.rank}</div>` : ""}</div>
-      <div class="info"><div class="nombre">${esc(p.nombre)}</div><div class="real">${esc(p.real)}</div><span class="tipo">${esc(p.tipo)}</span>${nTit(p.tit) ? ` <span class="cuenta">🎞️ ${nTit(p.tit)}</span>` : ""}${p.conf === false ? '<div class="sinconf">⚠️ Sin confirmar</div>' : ""}</div>
+      <div class="avatar">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-ruta="${esc(p.foto)}" onerror="imgFallo(this)">` : `<div class="sin-retrato">${ico("user")}<span>ARCHIVO SIN RETRATO</span></div>`}${p.rank ? `<div class="rank">#${p.rank}</div>` : ""}</div>
+      <div class="info"><div class="nombre">${esc(p.nombre)}</div><div class="real">${esc(p.real)}</div><div class="fila-chips"><span class="tipo">${esc(p.tipo)}</span>${nTit(p.tit) ? `<span class="cuenta">${ico("film")} ${nTit(p.tit)}</span>` : ""}</div>${p.conf === false ? '<div class="sinconf">⚠️ Sin confirmar</div>' : ""}</div>
     </button>${mov ? `<div class="mov"><button data-mv="-1" data-i="${i}" aria-label="Mover antes">◀</button><button data-mv="1" data-i="${i}" aria-label="Mover después">▶</button>${seccion === "favoritos" ? `<button data-qt="${i}" aria-label="Quitar de favoritos">✖</button>` : ""}</div>` : ""}${UID ? favBtn(p) : ""}</div>`).join("");
 }
 function aplicarFiltros() {
@@ -519,7 +570,7 @@ function aplicarFiltros() {
   $("sede").hidden = !(eq && eq.nota);
   $("sede").innerHTML = eq && eq.nota ? esc(eq.nota) : "";
   const lg = eq ? logoDe(eq) : null; $("logo-eq").hidden = !lg; if (lg) { const im = $("logo-img"); im.classList.remove("rota"); im.dataset.ruta = lg; delete im.dataset.reint; im.src = lg; im.style.maxHeight = Math.round(96 * ((eq.logoEscala || 100) / 100)) + "px"; }
-  $("tit-eq").hidden = !eq; if (eq) $("tit-eq").innerHTML = `<button id="abrir-exp-eq" class="btn" data-eq="${esc(eq.id)}">📁 Expediente del equipo</button>`;
+  $("tit-eq").hidden = !eq; if (eq) $("tit-eq").innerHTML = `<button id="abrir-exp-eq" class="btn" data-eq="${esc(eq.id)}">${ico("folder")} Expediente del equipo</button>`;
   renderPanelEq(eq); pintarTarjetas();
 }
 function renderPanelEq(eq) {
@@ -590,8 +641,11 @@ $("equipos").addEventListener("click", ev => {
 });
 $("filtros").addEventListener("click", ev => {
   const b = ev.target.closest(".pildora-filtro"); if (!b) return;
-  estatusActivo = b.dataset.es; document.querySelectorAll("#filtros .pildora-filtro").forEach(x => x.classList.toggle("activa", x === b)); aplicarFiltros();
+  estatusActivo = b.dataset.es; document.querySelectorAll("#filtros .pildora-filtro").forEach(x => x.classList.toggle("activa", x === b));
+  $("fila-estatus").classList.remove("abierto"); $("btn-filtrar").setAttribute("aria-expanded", "false"); aplicarFiltros();
 });
+$("btn-filtrar").addEventListener("click", () => { const a = $("fila-estatus").classList.toggle("abierto"); $("btn-filtrar").setAttribute("aria-expanded", String(!!a)); });
+{ const ph = () => { $("buscador").placeholder = (window.innerWidth || 1024) < 768 ? "Buscar héroe…" : "Buscar por personaje, nombre real o clasificación…"; }; ph(); window.addEventListener("resize", ph); }
 $("buscador").addEventListener("input", aplicarFiltros);
 $("grid").addEventListener("click", ev => {
   const fb = ev.target.closest("[data-fav]"); if (fb) { alternarFav(fb.dataset.fav); return; }
@@ -883,6 +937,7 @@ const contarUso = id => C().heroes.filter(h => h.estatus === id).length + C().eq
 function construirFiltros() {
   const ls = estados().filter(x => x.ambito !== "equipos");
   if (estatusActivo !== "todos" && !ls.some(x => x.id === estatusActivo)) estatusActivo = "todos";
+  $("btn-filtrar").innerHTML = ico("sliders") + "<span>" + (estatusActivo === "todos" ? "Filtrar" : "Filtrar · " + esc(etq(estatusActivo))) + "</span>"; $("btn-filtrar").classList.toggle("activo", estatusActivo !== "todos");
   $("filtros").innerHTML = `<button class="pildora-filtro${estatusActivo === "todos" ? " activa" : ""}" data-es="todos">Todas</button>` +
     ls.map(x => `<button class="pildora-filtro${estatusActivo === x.id ? " activa" : ""}" data-es="${esc(x.id)}">${esc(x.emoji)} ${esc(x.nombre)}</button>`).join("");
 }
