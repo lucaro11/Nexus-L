@@ -503,6 +503,21 @@ button.miembro { cursor: pointer; }
   .btn:hover, .ed-acc button:hover, .alta button:hover { filter: brightness(1.1); }
   .btn.sec:hover, .mini:hover, .est-op button:hover { background: var(--sup-alto); }
 }
+.cta-alias { margin: 8px 0 14px; padding: 12px; background: var(--sup-bajo); border: 1px solid var(--borde); border-radius: 6px; }
+.cta-alias label { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--gris); }
+.cta-alias .fila-in { display: flex; gap: 8px; }
+.cta-alias input { flex: 1 1 auto; min-width: 0; background: var(--sup-minimo); color: var(--blanco); border: 1px solid var(--borde); border-radius: 6px; padding: 10px 12px; font-size: 16px; font-family: inherit; }
+.cta-alias input:focus { outline: none; border-color: var(--txt-rojo); box-shadow: 0 0 0 1px var(--txt-rojo); }
+/* ===== Logo en la barra superior (móvil y computador) ===== */
+.marca-logo { width: 36px; height: 36px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--borde); background: #000; }
+.cab-nombre { display: flex; align-items: center; gap: 10px; }
+.cab-etq { display: none; }
+@media (min-width: 768px) {
+  .marca-logo { width: 42px; height: 42px; }
+  .cab-etq { display: inline-block; }
+  .solo-movil { display: none; }
+  .cab-sub { font-family: var(--cuerpo); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; margin-top: 3px; }
+}
 </style>
 </head>
 <body>
@@ -531,7 +546,7 @@ button.miembro { cursor: pointer; }
 </defs></svg>
 
 <header class="cabecera">
-  <div class="cab-marca"><svg class="ico marca-ico" aria-hidden="true"><use href="#i-shield"/></svg><div><h1 class="titulo-app">NEXUS-L</h1><div class="cab-sub">S.H.I.E.L.D.<span class="solo-ancho"> · ARCHIVO CONFIDENCIAL MULTIVERSO</span></div></div></div>
+  <div class="cab-marca"><img class="marca-logo" src="icon-192.png" alt="Logo de Nexus-L" width="40" height="40"><div><div class="cab-nombre"><h1 class="titulo-app">NEXUS-L</h1><span class="acc-etq cab-etq">S.H.I.E.L.D.</span></div><div class="cab-sub"><span class="solo-movil">S.H.I.E.L.D.</span><span class="solo-ancho">Archivo confidencial multiverso</span></div></div></div>
   <div class="cab-acc"><button id="btn-editar" class="btn-editar" hidden title="Editar catálogo" aria-label="Editar catálogo"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg><span class="etq"> Editar catálogo</span></button><button id="estado-sync" class="chip-sync pend" hidden aria-live="polite" title="Sincronizando…" aria-label="Sincronizando…"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span class="etq">Sincronizando…</span></button><button id="btn-cuenta" class="chip-sync cuenta" hidden title="Cuenta" aria-label="Cuenta"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="cuenta-nom">Cuenta</span></button></div>
 </header>
 <nav class="menu" id="menu" aria-label="Secciones">
@@ -1532,11 +1547,22 @@ let diagTexto = "";
 function pintarCuenta() {
   const e = estadoSync(), hora = ultimaSync ? new Date(ultimaSync).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }) : "—";
   $("cuenta-cuerpo").innerHTML = `<p class="cta-linea"><b>Cuenta:</b> ${esc(EMAIL)}${puedeEditar ? " · administrador" : ""}</p>
+    <div class="cta-alias"><label for="cta-alias">Alias de usuario</label><div class="fila-in"><input id="cta-alias" type="text" maxlength="24" autocomplete="nickname" placeholder="Tu alias en Nexus-L" value="${esc(ALIAS)}"><button id="cta-alias-ok" class="btn">Guardar</button></div><p class="ed-msg">Se muestra arriba como @alias. Si lo dejas vacío, se usa tu correo.</p></div>
     <p class="cta-linea"><b>Estado:</b> <span class="chip-sync ${e.clase}">${esc(e.txt)}</span></p>
     <p class="ed-msg">Último cambio confirmado en la nube: ${hora}. Tus favoritos y marcas son solo tuyos; el catálogo es el mismo para todos.</p>
     <div class="ed-acc"><button id="cta-exportar" class="btn">⬇️ Exportar mis datos (JSON)</button><label class="btn-file sec">⬆️ Importar copia<input type="file" id="importar" accept="application/json,.json"></label></div>
     <div class="ed-acc"><button id="cta-clave" class="btn sec">Cambiar contraseña (por correo)</button><button id="cta-diag" class="btn sec">🔎 Diagnóstico</button><button id="cta-salir" class="btn peligro">Cerrar sesión</button></div>
     <p class="ed-msg" id="cta-msg" role="status"></p>${diagTexto ? `<div class="diag">${esc(diagTexto)}</div>` : ""}`;
+}
+async function guardarAlias() {
+  const al = $("cta-alias").value.trim();
+  if (al.length > 24) { $("cta-msg").textContent = "El alias puede tener hasta 24 caracteres."; return; }
+  if (!navigator.onLine) { $("cta-msg").textContent = "Sin conexión: el alias necesita internet para guardarse."; return; }
+  if (!F.updateProfile || !FAUTH || !FAUTH.currentUser) { $("cta-msg").textContent = "No se pudo guardar el alias. Cierra sesión, vuelve a entrar e inténtalo otra vez."; return; }
+  try {
+    await F.updateProfile(FAUTH.currentUser, { displayName: al || null });
+    ALIAS = al; pintarCuentaBtn(); $("cta-msg").textContent = al ? "Alias guardado ✓" : "Alias quitado: se usa tu correo.";
+  } catch (e) { $("cta-msg").textContent = textoErrorAuth(e); }
 }
 async function cerrarSesion() {
   if (pend > 0) {
@@ -1552,7 +1578,8 @@ $("cuenta-x").addEventListener("click", () => { $("cuenta").hidden = true; });
 $("cuenta").addEventListener("click", async ev => {
   if (ev.target === $("cuenta")) { $("cuenta").hidden = true; return; }
   const b = ev.target.closest("button"); if (!b) return;
-  if (b.id === "cta-exportar") descargarCopia();
+  if (b.id === "cta-alias-ok") guardarAlias();
+  else if (b.id === "cta-exportar") descargarCopia();
   else if (b.id === "cta-salir") { $("cuenta").hidden = true; cerrarSesion(); }
   else if (b.id === "cta-diag") { $("cta-msg").textContent = "Comprobando…"; diagTexto = await diagnostico(); pintarCuenta(); }
   else if (b.id === "cta-clave") { try { await F.sendPasswordResetEmail(FAUTH, EMAIL); $("cta-msg").textContent = "Te enviamos un enlace a tu correo para crear una contraseña nueva."; } catch (e) { $("cta-msg").textContent = textoErrorAuth(e); } }
